@@ -26,12 +26,12 @@ export default function TrustBanner() {
       />
 
       {/* --- CONTENT CONTAINER --- */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 lg:px-8">
+      <div className="relative z-10 max-w-6xl mx-auto px-4 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           
           {/* Left Column: Trust & Heading */}
           <div className="lg:col-span-5 flex flex-col pr-0 lg:pr-8">
-            <h2 className="text-4xl lg:text-[44px] font-extrabold text-gray-900 leading-[1.15] tracking-tight mb-8">
+            <h2 className="text-4xl lg:text-4xl font-extrabold text-gray-900 leading-[1.15] tracking-tight mb-8">
               Your Partner in <br className="hidden lg:block" /> Clean Energy
             </h2>
             
@@ -44,7 +44,7 @@ export default function TrustBanner() {
                     key={index}
                     src={src} 
                     alt={`Customer ${index + 1}`} 
-                    className="w-[52px] h-[52px] rounded-full object-cover border-[3px] border-[#f8f9fa] shadow-sm relative"
+                    className="w-[48px] h-[48px] rounded-full object-cover border-[3px] border-[#f8f9fa] shadow-sm relative"
                     style={{ zIndex: avatars.length - index }}
                   />
                 ))}
@@ -52,12 +52,12 @@ export default function TrustBanner() {
               
               {/* Trust Text */}
               <div className="flex flex-col">
-                <span className="text-[17px] font-bold text-gray-900 tracking-tight">
+                <span className="text-sm font-bold text-gray-900 tracking-tight">
                   12,000+ Customers
                 </span>
                 <div className="flex items-center gap-1.5 mt-1">
                   <StarIcon size={18} variant="solid" className="text-[#00e676]" />
-                  <span className="text-[14px] font-medium text-gray-600">
+                  <span className="text-xs font-medium text-gray-600">
                     4.8 (2.3k Reviews)
                   </span>
                 </div>
@@ -67,30 +67,30 @@ export default function TrustBanner() {
           </div>
 
           {/* Middle Column: Financial Savings */}
-          <div className="lg:col-span-3 lg:col-start-7 flex flex-col">
+          <div className="lg:col-span-3 lg:col-start-7  flex flex-col">
             <div className="mb-5">
-              <Coins01Icon size={48} strokeWidth={1.5} className="text-[#00e676]" />
+              <Coins01Icon size={40} strokeWidth={1.5} className="text-[#00e676]" />
             </div>
-            <h3 className="text-[22px] font-bold text-gray-900 mb-3 tracking-tight">
+            <h3 className="text-sm font-bold text-gray-900 mb-3 tracking-tight">
               Financial Savings
             </h3>
-            <p className="text-[15px] text-gray-600 leading-relaxed font-medium">
+            <p className="text-xs text-gray-600 leading-relaxed font-medium">
               Neque est ornare ullamcorper massa diam. Ut tempor nulla sit
               odio. Turpis ut enim ut non pellentesque.
             </p>
           </div>
 
           {/* Right Column: Well Experienced */}
-          <div className="lg:col-span-3 flex flex-col">
+          <div className="lg:col-span-3 flex  flex-col">
             <div className="mb-5">
-              <ThumbsUpIcon size={48} strokeWidth={1.5} className="text-[#00e676]" />
+              <ThumbsUpIcon size={40} strokeWidth={1.5} className="text-[#00e676]" />
             </div>
-            <h3 className="text-[22px] font-bold text-gray-900 mb-3 tracking-tight">
+            <h3 className="text-sm font-bold text-gray-900 mb-3 tracking-tight">
               Well Experienced
             </h3>
-            <p className="text-[15px] text-gray-600 leading-relaxed font-medium">
-              Malesuada massa sagittis pulvinar blandit congue viverra proin.
-              Mattis ut facilisis quam sit.
+            <p className="text-xs text-gray-600 leading-relaxed font-medium">
+                Neque est ornare ullamcorper massa diam. Ut tempor nulla sit
+              odio. Turpis ut enim ut non pellentesque.
             </p>
           </div>
 

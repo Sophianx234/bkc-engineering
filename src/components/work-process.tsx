@@ -44,10 +44,10 @@ export default function WorkProcess() {
           <span className="inline-block bg-[#5eb547] text-white text-[11px] font-bold px-3 py-1.5 rounded uppercase tracking-[0.15em] mb-6">
             Our Work Process
           </span>
-          <h2 className="text-4xl lg:text-[52px] font-bold text-[#061d38] leading-[1.1] tracking-tight mb-5">
+          <h2 className="text-4xl lg:text-4xl font-bold text-[#061d38] leading-[1.1] tracking-tight mb-5">
             We always follow the best <br className="hidden md:block" /> solar ways
           </h2>
-          <p className="text-gray-500 text-[17px] leading-relaxed font-medium max-w-xl">
+          <p className="text-gray-500 text-sm leading-relaxed font-medium max-w-xl">
             We're finding ways to bring energy to more people in more ways every day, so that us can be part of the changing energy system.
           </p>
         </div>
@@ -55,18 +55,7 @@ export default function WorkProcess() {
         {/* --- STEPS TIMELINE --- */}
         <div className="relative mt-16 lg:-mt-10 mb-24">
           
-          {/* Background Connecting Curve (Hidden on mobile) */}
-          <div className="absolute -top-24 left-0 w-full h-full -translate-y-[20%] -z-10 hidden lg:block pointer-events-none opacity-20">
-            <svg width="100%" height="100%" viewBox="0 0 1200 400" preserveAspectRatio="none">
-              <path 
-                d="M -50 350 C 1000 350, 600 50, 1250 50" 
-                fill="none" 
-                stroke="#5eb547" 
-                strokeWidth="3" 
-                vectorEffect="non-scaling-stroke" 
-              />
-            </svg>
-          </div>
+          
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-8">
             {steps.map((step, index) => (

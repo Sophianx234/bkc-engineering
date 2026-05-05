@@ -56,7 +56,7 @@ export default function Testimonials() {
   };
 
   return (
-    <section className="relative w-full bg-[#051424] font-sans py-24 lg:py-32 overflow-hidden">
+    <section className="relative w-full bg-[#051424] font-sans py-24 lg:py-32 px-8 overflow-hidden">
       
       {/* --- CORRECTED TEXTURE BACKGROUND --- */}
       {/* Using white lines at 6% opacity ensures they are visible but subtle against the dark navy background */}
@@ -110,7 +110,7 @@ export default function Testimonials() {
             {testimonials.map((testimonial, index) => (
               <div 
                 key={index} 
-                className="shrink-0 snap-center w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-21.33px)] bg-[#091f36] rounded-2xl p-8 lg:p-10 flex flex-col border border-white/5 shadow-2xl hover:-translate-y-1 transition-transform duration-300"
+                className="shrink-0 snap-center w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-21.33px)] bg-[#091f36]/40 rounded-2xl p-8 lg:p-10 flex flex-col border border-white/5   transition-transform duration-300"
               >
                 
                 {/* Card Header (Avatar & Info) */}
@@ -143,7 +143,7 @@ export default function Testimonials() {
                   <span className="text-white font-bold text-[15px]">Rating</span>
                   <div className="flex items-center gap-1">
                     {[...Array(testimonial.rating)].map((_, i) => (
-                      <StarIcon key={i} size={18} variant="solid" className="text-[#fbbf24]" />
+                      <StarIcon key={i} size={18}  className="fill-[#fbbf24] text-[#fbbf24]" />
                     ))}
                   </div>
                 </div>

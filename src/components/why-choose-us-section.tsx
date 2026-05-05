@@ -58,16 +58,16 @@ export default function WhyChooseUs() {
         <span className="bg-[#5eb547] text-white text-[11px] font-bold px-3 py-1.5 rounded uppercase tracking-[0.15em] mb-6">
           Why Choose Us
         </span>
-        <h2 className="text-4xl lg:text-[52px] font-bold text-[#061d38] leading-[1.1] tracking-tight mb-6">
+        <h2 className="text-4xl lg:text-5xl font-bold text-[#061d38] leading-[1.1] tracking-tight mb-6">
           Reasons that make us best <br className="hidden sm:block" /> solar professionals
         </h2>
-        <p className="text-gray-500 text-[17px] leading-relaxed max-w-3xl font-medium">
+        <p className="text-gray-500 text-sm leading-relaxed max-w-3xl font-medium">
           We're finding ways to bring energy to more people in more ways every day, so that all of us can be part of the changing energy system. Because Powering Progress.
         </p>
       </div>
 
       {/* --- MAIN CONTENT GRID --- */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 lg:px-8">
+      <div className="relative z-10 max-w-6xl mx-auto px-4 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-12 items-center">
           
           {/* LEFT SIDE: Features Grid */}

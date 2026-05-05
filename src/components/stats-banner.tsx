@@ -39,13 +39,13 @@ export default function StatsBanner() {
                 <span className="text-[44px] lg:text-[56px] font-bold text-[#1a365d] tracking-tight leading-none mb-2">
                   {stat.value}
                 </span>
-                <span className="text-[13px] font-bold text-[#2d3748] tracking-wide">
+                <span className="text-sm font-bold text-[#2d3748] tracking-wide">
                   {stat.label}
                 </span>
               </div>
               
               {/* Right Side: Description */}
-              <p className="text-[15px] text-gray-500 leading-relaxed font-medium">
+              <p className="text-xs text-gray-500 leading-relaxed font-medium">
                 {stat.description}
               </p>
             </div>

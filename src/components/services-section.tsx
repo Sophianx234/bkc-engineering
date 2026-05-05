@@ -93,7 +93,7 @@ export default function ServicesSection() {
       </div>
 
       {/* --- CONTENT LAYER --- */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 lg:px-8 pt-20 lg:pt-28">
+      <div className="relative z-10 max-w-6xl mx-auto px-4 lg:px-8 pt-20 lg:pt-28">
         
         {/* Header Row */}
         <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-16 gap-8">
@@ -102,10 +102,10 @@ export default function ServicesSection() {
             <span className="bg-[#5eb547] text-white text-[11px] font-bold px-3 py-1.5 rounded uppercase tracking-[0.15em] mb-6">
               Our Services
             </span>
-            <h2 className="text-4xl lg:text-[52px] font-bold text-white leading-[1.1] tracking-tight mb-5 drop-shadow-md">
+            <h2 className="text-4xl lg:text-4xl font-bold text-white leading-[1.1] tracking-tight mb-5 drop-shadow-md">
               Complete solar solution <br className="hidden md:block" /> with repair services
             </h2>
-            <p className="text-gray-200 text-[17px] leading-relaxed max-w-xl font-medium">
+            <p className="text-gray-300 text-sm leading-relaxed max-w-xl font-medium">
               We're finding ways to bring energy to more people in more ways every day, so that us can be part of the changing energy system. Because Powering Progress.
             </p>
           </div>

@@ -1,7 +1,11 @@
 import AboutSection from "@/components/about-section";
+import CtaSection from "@/components/cta-section";
+import Footer from "@/components/footer";
 import Hero from "@/components/hero";
 import HowItWorks from "@/components/how-it-works-section";
+import IndustriesSection from "@/components/industries-section";
 import Navbar from "@/components/navbar";
+import ProjectsSection from "@/components/project-section";
 import ServicesSection from "@/components/services-section";
 import StatsBanner from "@/components/stats-banner";
 import Testimonials from "@/components/testimonials";
@@ -21,9 +25,13 @@ export default function Home() {
        <TrustBanner/>
        <ServicesSection/>
        <WhyChooseUs/>
-       <HowItWorks/>
+       {/* <HowItWorks/> */}
        <WorkProcess/>
        <Testimonials/>
+       <ProjectsSection/>
+       <IndustriesSection/>
+       <CtaSection/>
+       <Footer/>
       </main>
     </div>
   );

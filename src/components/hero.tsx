@@ -1,0 +1,87 @@
+'use client';
+
+import { useState, useEffect } from 'react';
+import { PlayIcon } from 'hugeicons-react';
+
+const BACKGROUND_IMAGES = [
+  'https://images.unsplash.com/photo-1509391366360-2e959784a276?q=80&w=2072&auto=format&fit=crop', // Solar sunset
+  'https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?q=80&w=2070&auto=format&fit=crop', // Solar panels daylight
+  'https://images.unsplash.com/photo-1466611653911-95081537e5b7?q=80&w=2070&auto=format&fit=crop', // Wind turbines
+];
+
+export default function Hero() {
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+  // Handle the automatic background transition
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentImageIndex((prevIndex) => 
+        prevIndex === BACKGROUND_IMAGES.length - 1 ? 0 : prevIndex + 1
+      );
+    }, 5000); // Changes image every 5 seconds
+
+    return () => clearInterval(interval);
+  }, []);
+
+  return (
+    <section className="relative w-full h-[600px] lg:h-[750px] overflow-hidden flex items-center justify-center font-sans">
+      
+      {/* --- BACKGROUND IMAGES --- */}
+      {BACKGROUND_IMAGES.map((src, index) => (
+        <div 
+          key={src}
+          className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
+            index === currentImageIndex ? 'opacity-100' : 'opacity-0'
+          }`}
+        >
+          <img 
+            src={src} 
+            alt="Sustainable Energy Background" 
+            className="w-full h-full object-cover"
+          />
+        </div>
+      ))}
+
+      {/* --- OVERLAY --- */}
+      {/* A dark gradient overlay to ensure white text remains readable against bright skies */}
+      <div className="absolute inset-0 bg-black/50 z-10" />
+
+      {/* --- CONTENT --- */}
+      <div className="relative z-20 flex flex-col items-center text-center px-4 max-w-4xl mx-auto mt-12">
+        
+        {/* Headline */}
+        <h1 className="text-5xl md:text-6xl lg:text-[72px] font-bold text-white tracking-tight leading-[1.1] mb-6">
+          We Specialize in Sustainable Energy Solutions
+        </h1>
+        
+        {/* Sub-headline */}
+        <p className="text-lg md:text-xl text-gray-100 max-w-3xl mb-10 font-medium leading-relaxed drop-shadow-md">
+          We're committed to clean energy solutions that protect our planet. That's why we deliver premium solar panel installation services.
+        </p>
+
+        {/* Call to Actions */}
+        <div className="flex flex-col sm:flex-row items-center gap-6 sm:gap-8">
+          
+          {/* Primary Button */}
+          <button className="bg-[#00e676] hover:bg-[#00c565] text-white px-8 py-4 rounded-full font-bold text-lg transition-all duration-300 hover:scale-105 shadow-[0_4px_14px_0_rgba(0,230,118,0.39)]">
+            Our Services
+          </button>
+
+          {/* Video / Intro Button */}
+          <button className="flex items-center gap-4 text-white group cursor-pointer transition-all duration-300 hover:scale-105">
+            {/* Play Icon Circle Container */}
+            <div className="relative flex items-center justify-center w-14 h-14 rounded-full border border-white/60 group-hover:border-white transition-colors">
+               {/* Faint outer ring simulation */}
+               <div className="absolute inset-[-6px] rounded-full border border-white/20 group-hover:border-white/40 transition-colors" />
+               <PlayIcon size={24} variant="solid" className="ml-1" />
+            </div>
+            <span className="font-semibold text-lg drop-shadow-md">
+              Company Intro
+            </span>
+          </button>
+
+        </div>
+      </div>
+    </section>
+  );
+}

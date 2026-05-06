@@ -41,7 +41,7 @@ export default function WorkProcess() {
         
         {/* --- HEADER --- */}
         <div className="max-w-2xl mb-16 lg:mb-0">
-          <span className="inline-block bg-[#5eb547] text-white text-[11px] font-bold px-3 py-1.5 rounded uppercase tracking-[0.15em] mb-6">
+          <span className="inline-block bg-[#5eb547] text-white text-[11px] font-bold px-3 py-1.5  uppercase tracking-[0.15em] mb-6">
             Our Work Process
           </span>
           <h2 className="text-4xl lg:text-4xl font-bold text-[#061d38] leading-[1.1] tracking-tight mb-5">
@@ -69,7 +69,7 @@ export default function WorkProcess() {
                 {/* Step Content */}
                 <div className="relative z-10 px-8 flex flex-col">
                   {/* Green Circle Badge */}
-                  <div className="w-14 h-14 bg-[#5eb547] rounded-full flex items-center justify-center text-white text-2xl font-bold mb-6 shadow-lg shadow-[#5eb547]/30">
+                  <div className="w-14 h-14 bg-[#5eb547]  flex items-center justify-center text-white text-2xl font-bold mb-6 shadow-xs ">
                     {step.num}
                   </div>
                   
@@ -91,33 +91,33 @@ export default function WorkProcess() {
     <img src='/environment.gif' className=' absolute z-50 -top-52 size-52 opacity-60 right-8'/>
 </div>
         {/* --- BOTTOM BANNER --- */}
-<div className="relative bg-[#5eb547] rounded-[32px] p-2 shadow-2xl">
+<div className="relative bg-[#5eb547]  p-2 shadow-2xl">
   {/* Inner dashed border */}
-  <div className="relative border-[1.5px] border-dashed border-white/40 rounded-[24px] px-8 py-12 lg:py-14 lg:px-16 flex flex-col lg:flex-row items-center justify-between overflow-hidden group">
+  <div className="relative border-[1.5px] border-dashed border-white/40  px-8 py-12 lg:py-14 lg:px-16 flex flex-col lg:flex-row items-center justify-between overflow-hidden group">
     
     {/* Banner Text (Constrained width to prevent overlap) */}
     <div className="relative z-20 w-full lg:w-[45%] shrink-0 text-center lg:text-left mb-8 lg:mb-0">
-      <h3 className="text-3xl lg:text-4xl font-bold text-white leading-[1.1] tracking-tight">
+      <h3 className="text-3xl lg:text-3xl pr-32 font-bold text-white leading-[1.1] tracking-tight">
         Solarva believes in sustainable energy practices
       </h3>
     </div>
 
     {/* Overlapping Geometric Image */}
     {/* Shifted slightly right (left-[55%]) and changed to a 30-degree skew for a perfect, elegant slant */}
-    <div className="absolute left-1/2 lg:left-[55%] top-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] h-[150%] z-10 hidden lg:block opacity-95 transition-transform duration-700 group-hover:scale-105 pointer-events-none">
-      <div className="w-full h-full transform -skew-x-[30deg] overflow-hidden bg-black/20  ">
+    <div className="absolute left-1/2 lg:left-[55%] top-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] h-[150%] z-10 hidden lg:block opacity-95 transition-transform duration-700  pointer-events-none">
+      <div className="w-full h-full transform -skew-x-[30deg] overflow-hidden border broder-green-900 border-dotted   ">
         <img 
-          src="https://images.unsplash.com/photo-1521618755572-156ae0cdd74d?q=80&w=1176&auto=format&fit=crop" 
+          src="https://images.unsplash.com/photo-1614366502473-e54666693b44?q=80&w=1238&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" 
           alt="Sustainable Energy" 
           /* Un-skewed exactly 30deg and scaled to 1.35 to perfectly hide the empty corners */
-          className="w-full h-full object-cover transform skew-x-[30deg] scale-[1.35]"
+          className="w-full h-full object-cover transform skew-x-[30deg] scale-200 "
         />
       </div>
     </div>
 
     {/* CTA Button (Forced to the right to prevent overlap) */}
     <div className="relative z-20 lg:w-[35%] flex justify-center lg:justify-end shrink-0">
-      <button className="bg-[#061d38] hover:bg-[#0a284c] text-white rounded-full flex items-center gap-4 py-4 px-8 transition-all duration-300 hover:shadow-xl hover:-translate-y-1 group/btn">
+      <button className="bg-[#061d38] hover:bg-[#0a284c] text-white  flex items-center gap-4 py-4 px-8 transition-all duration-300 hover:shadow-xl  group/btn">
         <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center shrink-0">
           <CustomerService01Icon size={20} className="text-white group-hover/btn:animate-pulse" />
         </div>

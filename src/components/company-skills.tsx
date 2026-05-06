@@ -122,7 +122,7 @@ export default function CompanySkills() {
               transition={{ duration: 0.6 }}
             >
               {/* Badge */}
-              <span className="inline-block bg-[#5eb547] text-white text-[11px] font-bold tracking-[0.15em] uppercase px-3 py-1.5 rounded-sm mb-6">
+              <span className="inline-block bg-[#5eb547] text-white text-[11px] font-bold tracking-[0.15em] uppercase px-3 py-1.5  mb-6">
                 Company Skills
               </span>
 
@@ -159,11 +159,11 @@ export default function CompanySkills() {
                   </div>
 
                   {/* Track & Fill */}
-                  <div className="w-full h-2 bg-gray-200 rounded-full overflow-hidden flex">
+                  <div className="w-full h-2 bg-gray-200  overflow-hidden flex">
                     <motion.div
                       custom={skill.percentage}
                       variants={barVariants}
-                      className="h-full bg-[#061d38] rounded-full"
+                      className="h-full bg-[#061d38] "
                     />
                   </div>
                   

@@ -85,7 +85,7 @@ export default function ProjectsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.7, ease: [0.21, 0.47, 0.32, 0.98], delay: index * 0.1 }}
-              className={`${project.span} relative h-[400px] lg:h-[540px] rounded-[32px] overflow-hidden group cursor-pointer shadow-sm`}
+              className={`${project.span} relative h-[400px] lg:h-[540px]  overflow-hidden group cursor-pointer shadow-sm`}
             >
               
               {/* Image Layer with Parallax-esque slow scale */}
@@ -99,12 +99,12 @@ export default function ProjectsSection() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/10 opacity-60 transition-opacity duration-500 group-hover:opacity-40" />
 
               {/* Top Left Floating Category Tag */}
-              <div className="absolute top-6 left-6 lg:top-8 lg:left-8 bg-white/10 backdrop-blur-md border border-white/20 text-white text-[12px] font-bold tracking-wider uppercase px-4 py-2 rounded-full">
+              <div className="absolute top-6 left-6 lg:top-8 lg:left-8 bg-white/10 backdrop-blur-md border border-white/20 text-white text-[12px] font-bold tracking-wider uppercase px-4 py-2 ">
                 {project.category}
               </div>
 
               {/* Bottom Frosted Glass Content Box */}
-              <div className="absolute bottom-6 left-6 right-6 lg:bottom-8 lg:left-8 lg:right-8 bg-white/90 backdrop-blur-xl border border-white/50 p-6 lg:p-8 rounded-[24px] shadow-2xl translate-y-2 group-hover:translate-y-0 transition-all duration-500">
+              <div className="absolute bottom-6 left-6 right-6 lg:bottom-8 lg:left-8 lg:right-8 bg-white/90 backdrop-blur-xl border border-white/50 p-6 lg:p-8  shadow-2xl translate-y-2 group-hover:translate-y-0 transition-all duration-500">
                 <div className="flex justify-between items-center gap-4">
                   
                   {/* Text Content */}

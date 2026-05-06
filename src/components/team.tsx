@@ -47,7 +47,7 @@ export default function TeamSection() {
           {team.map((member, index) => (
             <div 
               key={index} 
-              className="group bg-white rounded-lg overflow-hidden  duration-300"
+              className="group bg-white  overflow-hidden  duration-300"
             >
               
               {/* Image Container with Hover Socials */}

@@ -27,15 +27,15 @@ export default function CoreValues() {
               ========================================== */}
           <div className="lg:col-span-4 flex flex-col  h-full min-h-[600px] lg:min-h-0">
             {/* Top Image */}
-            <div className="w-full h-1/2 rounded-l-2xl overflow-hidden relative shadow-sm">
+            <div className="w-full h-1/2  overflow-hidden relative shadow-sm">
               <img 
-                src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?q=80&w=1000&auto=format&fit=crop" 
+                src="https://images.pexels.com/photos/8853507/pexels-photo-8853507.jpeg?q=80&w=1000&auto=format&fit=crop" 
                 alt="Solar Worker" 
                 className="w-full h-full object-cover"
               />
             </div>
             {/* Bottom Image */}
-            <div className="w-full h-1/2 rounded-bl-2xl overflow-hidden relative shadow-sm">
+            <div className="w-full h-1/2  overflow-hidden relative shadow-sm">
               <img 
                 src="https://images.unsplash.com/photo-1509389928833-fe62aef36deb?q=80&w=1112&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?q=80&w=1000&auto=format&fit=crop" 
                 alt="Panel Installation" 
@@ -58,9 +58,7 @@ export default function CoreValues() {
                 
                 {/* Section Tag */}
                 <div className="flex items-center gap-3 mb-6">
-                  <div className="w-10 h-[1.5px] bg-[#5eb547]" />
-                  <div className="w-2.5 h-2.5 bg-[#5eb547]" />
-                  <span className="text-[#5eb547] text-[13px] font-bold tracking-[0.1em] uppercase">
+                  <span className="bg-[#5eb547] text-white py-1 px-4 text-[13px] font-bold tracking-[0.1em] uppercase">
                     Company Specialty
                   </span>
                 </div>
@@ -73,7 +71,7 @@ export default function CoreValues() {
                   We're finding ways to bring energy to more people in more ways every day, so that all of us can be part of the changing energy system. Because Powering Progress means providing more
                 </p>
 
-                <button className="bg-[#061d38] hover:bg-[#0a284c] text-white font-bold py-3.5 px-8 rounded-full w-fit transition-colors duration-300">
+                <button className="bg-[#5eb547] hover:bg-[#5eb547] text-white font-bold py-3.5 px-8  w-fit transition-colors duration-300">
                   Learn More
                 </button>
               </div>
@@ -87,7 +85,7 @@ export default function CoreValues() {
                   <div className="absolute -left-[37px] md:-left-[53px] top-1/2 -translate-y-1/2 w-2.5 h-2.5 bg-[#5eb547]" />
                   
                   {/* Card */}
-                  <div className="bg-white border border-gray-100  rounded-2xl p-5 flex items-center gap-5">
+                  <div className="bg-white border border-gray-100   p-5 flex items-center gap-5">
                     <div className="w-14 h-14 bg-gray-50 rounded-xl flex items-center justify-center shrink-0 border border-gray-100">
                       {/* Stand-in Google "G" using geometric shapes for standard SVG */}
                       <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
@@ -117,7 +115,7 @@ export default function CoreValues() {
                   <div className="absolute -left-[37px] md:-left-[53px] top-1/2 -translate-y-1/2 w-2.5 h-2.5 bg-[#5eb547]" />
                   
                   {/* Card */}
-                  <div className="bg-white border border-gray-100  rounded-2xl p-5 flex items-center gap-5">
+                  <div className="bg-white border border-gray-100   p-5 flex items-center gap-5">
                     <div className="w-14 h-14 bg-red-50 rounded-xl flex items-center justify-center shrink-0 border border-red-100">
                       <Award01Icon size={28} className="text-red-500" variant="solid" />
                     </div>
@@ -137,7 +135,7 @@ export default function CoreValues() {
                   <div className="absolute -left-[37px] md:-left-[53px] top-1/2 -translate-y-1/2 w-2.5 h-2.5 bg-[#5eb547]" />
                   
                   {/* Card */}
-                  <div className="bg-white border border-gray-100 shadow-[0_4px_20px_rgba(0,0,0,0.04)] rounded-2xl p-5 flex items-center gap-5">
+                  <div className="bg-white border border-gray-100   p-5 flex items-center gap-5">
                     <div className="w-14 h-14 bg-emerald-50 rounded-xl flex items-center justify-center shrink-0 border border-emerald-100">
                       <Certificate01Icon size={28} className="text-[#061d38]" variant="solid" />
                     </div>
@@ -155,7 +153,7 @@ export default function CoreValues() {
             </div>
 
             {/* --- BOTTOM ROW: Solarva Values Block --- */}
-            <div className="w-full flex flex-col md:flex-row rounded-none lg:rounded-br-2xl lg:rounded-tr-2xl overflow-hidden shadow-lg">
+            <div className="w-full flex flex-col md:flex-row rounded-none   overflow-hidden shadow-lg">
               
               {/* Dark Navy Block */}
               <div className="w-full md:w-1/2 bg-[#061d38] p-10 lg:p-14 flex flex-col justify-center">

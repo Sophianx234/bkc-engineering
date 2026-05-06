@@ -40,7 +40,7 @@ export default function WhyChooseUs() {
   ];
 
   return (
-    <section className="relative w-full bg-[#f8f9fa] font-sans overflow-hidden py-20 lg:pt-32 lg:py-28">
+    <section className="relative w-full bg-[#f8f9fa] font-sans overflow-hidden py-20 lg:pt-32 lg:py-28 lg:pb-10">
       
       {/* --- FADING DIAGONAL GRID BACKGROUND --- */}
       <div 
@@ -55,7 +55,7 @@ export default function WhyChooseUs() {
 
       {/* --- SECTION HEADER --- */}
       <div className="relative z-10 max-w-4xl mx-auto px-4 flex flex-col items-center text-center mb-16 lg:mb-20">
-        <span className="bg-[#5eb547] text-white text-[11px] font-bold px-3 py-1.5 rounded uppercase tracking-[0.15em] mb-6">
+        <span className="bg-[#5eb547] text-white text-[11px] font-bold px-3 py-1.5  uppercase tracking-[0.15em] mb-6">
           Why Choose Us
         </span>
         <h2 className="text-4xl lg:text-5xl font-bold text-[#061d38] leading-[1.1] tracking-tight mb-6">
@@ -75,7 +75,7 @@ export default function WhyChooseUs() {
             {features.map((feature, index) => (
               <div key={index} className="flex flex-col items-start group">
                 {/* Icon Container with glowing shadow */}
-                <div className="w-[52px] h-[52px] bg-[#5eb547] rounded-full flex items-center justify-center text-white mb-6 shadow-[0_8px_20px_rgba(94,181,71,0.35)] group-hover:-translate-y-1 transition-transform">
+                <div className="w-[52px] h-[52px] bg-[#5eb547]  flex items-center justify-center text-white mb-6 shadow-[0_8px_20px_rgba(94,181,71,0.35)] group-hover:-translate-y-1 transition-transform">
                   <feature.icon size={26} strokeWidth={2} />
                 </div>
                 
@@ -92,7 +92,7 @@ export default function WhyChooseUs() {
 
           {/* RIGHT SIDE: Appointment Form Box */}
           <div className="lg:col-span-5 w-full">
-            <div className="bg-[#0a192f] rounded-[24px] p-8 lg:p-12 shadow-2xl">
+            <div className="bg-[#0a192f]  p-8 lg:p-12 shadow-2xl">
               
               <div className="text-center mb-10">
                 <h3 className="text-3xl font-bold text-white tracking-tight mb-4">
@@ -110,7 +110,7 @@ export default function WhyChooseUs() {
                   <input 
                     type="text" 
                     placeholder="Your Name" 
-                    className="w-full bg-[#f8f9fa] border-none text-gray-800 text-[15px] py-4 pl-5 pr-12 rounded-lg focus:ring-2 focus:ring-[#5eb547] outline-none transition-all placeholder:text-gray-400"
+                    className="w-full bg-[#f8f9fa] border-none text-gray-800 text-[15px] py-4 pl-5 pr-12  focus:ring-2 focus:ring-[#5eb547] outline-none transition-all placeholder:text-gray-400"
                   />
                   <UserIcon size={20} className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
                 </div>
@@ -120,7 +120,7 @@ export default function WhyChooseUs() {
                   <input 
                     type="email" 
                     placeholder="Email Address" 
-                    className="w-full bg-[#f8f9fa] border-none text-gray-800 text-[15px] py-4 pl-5 pr-12 rounded-lg focus:ring-2 focus:ring-[#5eb547] outline-none transition-all placeholder:text-gray-400"
+                    className="w-full bg-[#f8f9fa] border-none text-gray-800 text-[15px] py-4 pl-5 pr-12  focus:ring-2 focus:ring-[#5eb547] outline-none transition-all placeholder:text-gray-400"
                   />
                   <Mail01Icon size={20} className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
                 </div>
@@ -130,7 +130,7 @@ export default function WhyChooseUs() {
                   <input 
                     type="tel" 
                     placeholder="Phone" 
-                    className="w-full bg-[#f8f9fa] border-none text-gray-800 text-[15px] py-4 pl-5 pr-12 rounded-lg focus:ring-2 focus:ring-[#5eb547] outline-none transition-all placeholder:text-gray-400"
+                    className="w-full bg-[#f8f9fa] border-none text-gray-800 text-[15px] py-4 pl-5 pr-12  focus:ring-2 focus:ring-[#5eb547] outline-none transition-all placeholder:text-gray-400"
                   />
                   <Call02Icon size={20} className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
                 </div>
@@ -138,7 +138,7 @@ export default function WhyChooseUs() {
                 {/* Consultation Select Dropdown */}
                 <div className="relative">
                   <select 
-                    className="w-full bg-[#f8f9fa] border-none text-gray-500 text-[15px] py-4 pl-5 pr-12 rounded-lg focus:ring-2 focus:ring-[#5eb547] outline-none transition-all appearance-none cursor-pointer"
+                    className="w-full bg-[#f8f9fa] border-none text-gray-500 text-[15px] py-4 pl-5 pr-12  focus:ring-2 focus:ring-[#5eb547] outline-none transition-all appearance-none cursor-pointer"
                     defaultValue=""
                   >
                     <option value="" disabled>Consultation</option>
@@ -152,7 +152,7 @@ export default function WhyChooseUs() {
                 {/* Submit Button */}
                 <button 
                   type="submit" 
-                  className="w-full bg-[#5eb547] hover:bg-[#4d9c3a] text-white font-bold text-[16px] py-4 rounded-lg mt-2 transition-all hover:shadow-lg active:scale-[0.98]"
+                  className="w-full bg-[#5eb547] hover:bg-[#4d9c3a] text-white font-bold text-[16px] py-4  mt-2 transition-all hover:shadow-lg active:scale-[0.98]"
                 >
                   Send Us Your Mail
                 </button>

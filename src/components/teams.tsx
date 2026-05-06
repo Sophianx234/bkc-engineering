@@ -1,17 +1,20 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   ArrowUpRight01Icon, 
   Linkedin01Icon, 
   NewTwitterIcon, 
   Mail01Icon,
-  Cancel01Icon
+  Cancel01Icon,
+  ArrowLeft01Icon,
+  ArrowRight01Icon
 } from 'hugeicons-react';
 
 export default function Teams() {
   const [selectedMember, setSelectedMember] = useState<typeof team[0] | null>(null);
+  const carouselRef = useRef<HTMLDivElement>(null);
 
   const team = [
     {
@@ -80,6 +83,21 @@ export default function Teams() {
     return () => { document.body.style.overflow = 'unset'; };
   }, [selectedMember]);
 
+  // Carousel Scroll Handlers
+  const scrollLeft = () => {
+    if (carouselRef.current) {
+      const scrollAmount = carouselRef.current.offsetWidth / 1.1;
+      carouselRef.current.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+    }
+  };
+
+  const scrollRight = () => {
+    if (carouselRef.current) {
+      const scrollAmount = carouselRef.current.offsetWidth / 1.1;
+      carouselRef.current.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+    }
+  };
+
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: { opacity: 1, transition: { staggerChildren: 0.1 } }
@@ -91,57 +109,78 @@ export default function Teams() {
   };
 
   return (
-    <section className="relative w-full bg-[#fcfcfd] font-sans py-24 lg:py-32 overflow-hidden">
+    // Reduced vertical padding (py-16 lg:py-20) so the section sits perfectly in the viewport
+    <section className="relative w-full bg-[#031529] font-sans py-16 lg:py-20 overflow-hidden">
       
-      {/* Background Watermark */}
-      <div className="absolute top-10 right-0 lg:top-20 text-[100px] lg:text-[200px] font-black text-gray-100 leading-none whitespace-nowrap select-none pointer-events-none z-0">
-        LEADERSHIP
+      {/* Absolute Background Image & Gradient */}
+      <div className="absolute inset-0 w-full z-0 overflow-hidden pointer-events-none">
+        <img 
+          src="https://images.unsplash.com/photo-1638068109816-651dc602fe4c?w=2000&auto=format&fit=crop&q=80" 
+          alt="Wind Turbines" 
+          className="w-full h-full object-cover opacity-15 mix-blend-screen"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#031529] via-[#051c35]/95 to-[#0b3152]/40 mix-blend-multiply" />
       </div>
 
       <div className="relative z-10 max-w-[1400px] mx-auto px-4 lg:px-8">
         
-        {/* Header */}
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-8 mb-20 lg:mb-24">
+        {/* --- Header & Navigation Controls --- */}
+        {/* Tightened the bottom margin (mb-10 lg:mb-12) to keep elements grouped together visually */}
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-10 lg:mb-12">
           <div className="max-w-2xl">
-            <div className="flex items-center gap-3 mb-5">
-              <div className="w-8 h-[2px] bg-[#04c453]" />
-              <span className="text-[#04c453] text-[12px] font-bold tracking-[0.2em] uppercase">
+            <div className="flex items-center gap-3 mb-4">
+              <span className="bg-[#04c453] text-white py-1 px-4 text-[12px] font-bold tracking-[0.2em] uppercase">
                 The Architects
               </span>
             </div>
-            <h2 className="text-4xl md:text-5xl lg:text-[56px] font-extrabold text-[#061d38] leading-[1.05] tracking-tight">
-              The minds behind <br />
-              the <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#04c453] to-[#5eb547]">clean grid.</span>
+            <h2 className="text-3xl md:text-3xl  font-extrabold text-white leading-[1.05] tracking-tight">
+              Meet the brains behind <br /> our company 
             </h2>
           </div>
-          <p className="text-gray-500 text-[16px] leading-relaxed max-w-sm font-medium border-l-2 border-[#04c453] pl-5">
-            A collective of engineers, investors, and visionaries dedicated to architecting the future of African infrastructure.
-          </p>
+          
+          {/* Custom Carousel Arrows */}
+          <div className="flex items-center">
+            <button 
+              onClick={scrollLeft} 
+              className="w-12 h-12 border-r-1 bg-white border flex items-center justify-center transition-all duration-300 backdrop-blur-sm"
+              aria-label="Previous Team Members"
+            >
+              <ArrowLeft01Icon size={22} />
+            </button>
+            <button 
+              onClick={scrollRight} 
+              className="w-12 h-12 bg-white border border-white/20 flex items-center justify-center transition-all duration-300 backdrop-blur-sm"
+              aria-label="Next Team Members"
+            >
+              <ArrowRight01Icon size={22} />
+            </button>
+          </div>
         </div>
 
-        {/* Team Grid */}
+        {/* --- True Native Carousel Track --- */}
         <motion.div 
+          ref={carouselRef}
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16"
+          className="flex gap-x-6 overflow-x-auto snap-x snap-mandatory pb-4 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
         >
           {team.map((member) => (
             <motion.div 
               key={member.id}
               variants={itemVariants}
               onClick={() => setSelectedMember(member)}
-              className="group cursor-pointer flex flex-col"
+              className="group cursor-pointer flex flex-col snap-start shrink-0 w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]"
             >
-              {/* Portrait Card */}
-              <div className="relative w-full aspect-[3/4] overflow-hidden rounded-[20px] mb-6 shadow-[0_10px_30px_rgba(0,0,0,0.05)] bg-gray-100">
+              {/* Portrait Card - Fixed Height applied here (h-[300px] lg:h-[340px]) to prevent vertical stretching */}
+              <div className="relative size-96  overflow-hidden mb-5   bg-[#051424]">
                 <img 
                   src={member.image} 
                   alt={member.name} 
-                  className="w-full h-full object-cover grayscale-[80%] opacity-90 transition-all duration-700 group-hover:grayscale-0 group-hover:scale-105 group-hover:opacity-100"
+                  className="w-full h-full  object-cover grayscale-[80%] opacity-80 transition-all duration-700 group-hover:grayscale-0  group-hover:opacity-100"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#061d38]/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#031529]/90 via-[#031529]/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                 
                 <div className="absolute bottom-6 right-6 w-12 h-12 bg-[#04c453] rounded-full flex items-center justify-center text-white translate-y-10 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 shadow-lg">
                   <ArrowUpRight01Icon size={24} />
@@ -149,10 +188,10 @@ export default function Teams() {
               </div>
 
               {/* Name & Role */}
-              <h3 className="text-[22px] font-bold text-[#061d38] tracking-tight group-hover:text-[#04c453] transition-colors">
+              <h3 className="text-[20px] font-bold text-white tracking-tight group-hover:text-[#04c453] transition-colors">
                 {member.name}
               </h3>
-              <p className="text-gray-500 text-[15px] font-medium mt-1">
+              <p className="text-gray-400 text-[14px] font-medium mt-1">
                 {member.role}
               </p>
             </motion.div>
@@ -165,9 +204,8 @@ export default function Teams() {
           ========================================== */}
       <AnimatePresence>
         {selectedMember && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 lg:p-8">
+          <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 lg:p-8">
             
-            {/* Backdrop Blur Overlay */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -177,85 +215,65 @@ export default function Teams() {
               onClick={() => setSelectedMember(null)}
             />
 
-            {/* Modal Container */}
-            {/* Modal Container */}
             <motion.div
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
               transition={{ duration: 0.5, ease: [0.21, 0.47, 0.32, 0.98] }}
-              className="relative w-full max-w-[1050px] max-h-[90vh] bg-white rounded-[24px] sm:rounded-[32px] shadow-[0_40px_100px_rgba(6,29,56,0.15)] border border-gray-100 overflow-hidden flex flex-col md:flex-row z-10"
+              className="relative w-full max-w-[1050px] max-h-[90vh] bg-white shadow-[0_40px_100px_rgba(0,0,0,0.8)] border border-gray-100 overflow-hidden flex flex-col md:flex-row z-10 rounded-[24px] sm:rounded-[32px]"
             >
               
-              {/* Close Button */}
               <button 
                 onClick={() => setSelectedMember(null)}
-                className="absolute top-4 right-4 md:top-6 md:right-6 z-50 w-11 h-11 bg-white/80 hover:bg-[#04c453] backdrop-blur-md border border-gray-200 rounded-full flex items-center justify-center text-gray-500 hover:text-white transition-all duration-300 hover:scale-105 shadow-xs"
+                className="absolute top-4 right-4 md:top-6 md:right-6 z-50 w-11 h-11 bg-white/80 hover:bg-[#04c453] backdrop-blur-md border border-gray-200 rounded-full flex items-center justify-center text-gray-500 hover:text-white transition-all duration-300 hover:scale-105 shadow-sm"
                 aria-label="Close Profile"
               >
                 <Cancel01Icon size={20} />
               </button>
 
-              {/* Left Side: Image (5 Columns) */}
-              <div className="w-full md:w-[42%] h-[300px] md:h-auto relative shrink-0">
+              <div className="w-full md:w-[42%] h-[250px] md:h-auto relative shrink-0">
                 <img 
                   src={selectedMember.image} 
                   alt={selectedMember.name} 
                   className="absolute inset-0 w-full h-full object-cover"
                 />
-                {/* Gradient Fades: Bottom on Mobile, Right on Desktop (Inverted to White) */}
+                <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-white via-white/20 to-transparent opacity-100" />
               </div>
 
-              {/* Right Side: Editorial Content (7 Columns) */}
               <div className="w-full md:w-[58%] p-6 sm:p-10 md:p-12 lg:p-16 flex flex-col justify-center overflow-y-auto 
                               [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-gray-200 [&::-webkit-scrollbar-thumb]:rounded-full hover:[&::-webkit-scrollbar-thumb]:bg-gray-300">
                 
-                <span className="bg-[#04c453] text-white w-fit p-2 text-sm md:text-xs font-bold   mb-3">
+                <span className="bg-[#04c453] text-white w-fit p-2 text-[11px] font-bold tracking-widest uppercase mb-4">
                   {selectedMember.role}
                 </span>
                 
-                <h2 className="text-3xl md:text-3xl  font-extrabold text-[#061d38] tracking-tight leading-none mb-8">
+                <h2 className="text-3xl md:text-4xl lg:text-[42px] font-extrabold text-[#061d38] tracking-tight leading-none mb-6">
                   {selectedMember.name}
                 </h2>
 
-                {/* Editorial Drop-Cap (Adjusted for Light Theme) */}
-                <p className="text-gray-600 text-[15px] md:text-[16px] leading-[1.85] font-medium mb-10
-                              first-letter:text-[72px] first-letter:font-black first-letter:text-[#04c453] 
-                              first-letter:mr-4 first-letter:mt-2 first-letter:float-left first-letter:leading-[0.75]">
+                <p className="text-gray-600 text-[14px] md:text-[15px] leading-[1.85] font-medium mb-8
+                              first-letter:text-[64px] first-letter:font-black first-letter:text-[#04c453] 
+                              first-letter:mr-3 first-letter:mt-2 first-letter:float-left first-letter:leading-[0.75]">
                   {selectedMember.bio}
                 </p>
 
-                {/* Pull Quote */}
-                <div className="relative pl-6 border-l-2 border-[#04c453] mb-10">
-                  <p className="text-[#061d38] text-[17px] md:text-[19px] italic font-serif leading-relaxed">
+                <div className="relative pl-5 border-l-2 border-[#04c453] mb-8">
+                  <p className="text-[#061d38] text-[16px] md:text-[18px] italic font-serif leading-relaxed">
                     "{selectedMember.quote}"
                   </p>
                 </div>
 
-                {/* Socials / Connect */}
-                <div className="flex flex-wrap items-center gap-4 mt-auto border-t border-gray-100 pt-8">
+                <div className="flex flex-wrap items-center gap-4 mt-auto border-t border-gray-100 pt-6">
                   <span className="text-gray-400 text-[12px] font-bold uppercase tracking-[0.15em] mr-2">
                     Connect:
                   </span>
-                  <a 
-                    href={selectedMember.socials.linkedin} 
-                    className="w-10 h-10 rounded-full bg-gray-50 border border-gray-200 flex items-center justify-center text-gray-500 hover:text-white hover:bg-[#04c453] hover:border-[#04c453] hover:-translate-y-1 transition-all duration-300 shadow-sm"
-                    aria-label="LinkedIn"
-                  >
+                  <a href={selectedMember.socials.linkedin} className="w-10 h-10 rounded-full bg-gray-50 border border-gray-200 flex items-center justify-center text-gray-500 hover:text-white hover:bg-[#04c453] hover:border-[#04c453] hover:-translate-y-1 transition-all duration-300 shadow-sm" aria-label="LinkedIn">
                     <Linkedin01Icon size={18} variant="solid" />
                   </a>
-                  <a 
-                    href={selectedMember.socials.twitter} 
-                    className="w-10 h-10 rounded-full bg-gray-50 border border-gray-200 flex items-center justify-center text-gray-500 hover:text-white hover:bg-[#04c453] hover:border-[#04c453] hover:-translate-y-1 transition-all duration-300 shadow-sm"
-                    aria-label="Twitter"
-                  >
+                  <a href={selectedMember.socials.twitter} className="w-10 h-10 rounded-full bg-gray-50 border border-gray-200 flex items-center justify-center text-gray-500 hover:text-white hover:bg-[#04c453] hover:border-[#04c453] hover:-translate-y-1 transition-all duration-300 shadow-sm" aria-label="Twitter">
                     <NewTwitterIcon size={18} variant="solid" />
                   </a>
-                  <a 
-                    href={selectedMember.socials.email} 
-                    className="w-10 h-10 rounded-full bg-gray-50 border border-gray-200 flex items-center justify-center text-gray-500 hover:text-white hover:bg-[#04c453] hover:border-[#04c453] hover:-translate-y-1 transition-all duration-300 shadow-sm"
-                    aria-label="Email"
-                  >
+                  <a href={selectedMember.socials.email} className="w-10 h-10 rounded-full bg-gray-50 border border-gray-200 flex items-center justify-center text-gray-500 hover:text-white hover:bg-[#04c453] hover:border-[#04c453] hover:-translate-y-1 transition-all duration-300 shadow-sm" aria-label="Email">
                     <Mail01Icon size={18} variant="solid" />
                   </a>
                 </div>

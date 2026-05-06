@@ -99,7 +99,7 @@ export default function ServicesSection() {
         <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-16 gap-8">
           
           <div className="max-w-2xl flex flex-col items-start">
-            <span className="bg-[#5eb547] text-white text-[11px] font-bold px-3 py-1.5 rounded uppercase tracking-[0.15em] mb-6">
+            <span className="bg-[#5eb547] text-white text-[11px] font-bold px-3 py-1.5 rounded-none uppercase tracking-[0.15em] mb-6">
               Our Services
             </span>
             <h2 className="text-4xl lg:text-4xl font-bold text-white leading-[1.1] tracking-tight mb-5 drop-shadow-md">
@@ -111,7 +111,7 @@ export default function ServicesSection() {
           </div>
 
           {/* Carousel Arrows */}
-          <div className="flex bg-white rounded-md shadow-lg overflow-hidden shrink-0 mt-4 lg:mt-0">
+          <div className="flex bg-white rounded-none shadow-lg overflow-hidden shrink-0 mt-4 lg:mt-0">
             <button 
               onClick={() => scroll('left')}
               className="p-4 border-r border-gray-100 hover:bg-gray-50 text-gray-800 transition-colors group cursor-pointer"
@@ -139,7 +139,7 @@ export default function ServicesSection() {
             <div 
               key={index} 
               // Width calculation: 100% on mobile, ~50% on tablet, ~33.33% on desktop. Accounting for gap-8 (32px).
-              className="shrink-0 snap-start w-full md:w-[calc(50%-16px)] lg:w-[calc(33.333%-21.33px)] bg-white rounded-[24px] shadow-xl shadow-black/10 flex flex-col overflow-hidden group hover:-translate-y-2 transition-transform duration-300"
+              className="shrink-0 snap-start w-full md:w-[calc(50%-16px)] lg:w-[calc(33.333%-21.33px)] bg-white rounded-none shadow-xl shadow-black/10 flex flex-col overflow-hidden group hover:-translate-y-2 transition-transform duration-300"
             >
               
               {/* Card Top Text Area */}
@@ -161,7 +161,7 @@ export default function ServicesSection() {
 
               {/* Card Bottom Image Area */}
               <div className="relative h-[240px] w-full">
-                <div className={`absolute -top-10 right-8 w-20 h-20 rounded-[18px] shadow-lg flex items-center justify-center text-white z-10 transition-transform group-hover:scale-110 ${service.iconColor}`}>
+                <div className={`absolute -top-10 right-8 w-20 h-20  shadow-lg flex items-center justify-center text-white z-10 transition-transform group-hover:scale-110 ${service.iconColor}`}>
                   <service.icon size={36} strokeWidth={1.5} />
                 </div>
                 <img 

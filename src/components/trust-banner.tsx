@@ -56,7 +56,7 @@ export default function TrustBanner() {
                   12,000+ Customers
                 </span>
                 <div className="flex items-center gap-1.5 mt-1">
-                  <StarIcon size={18} variant="solid" className="text-[#00e676]" />
+                  <StarIcon size={18} variant="solid" className="text-[#00c950]" />
                   <span className="text-xs font-medium text-gray-600">
                     4.8 (2.3k Reviews)
                   </span>
@@ -69,7 +69,7 @@ export default function TrustBanner() {
           {/* Middle Column: Financial Savings */}
           <div className="lg:col-span-3 lg:col-start-7  flex flex-col">
             <div className="mb-5">
-              <Coins01Icon size={40} strokeWidth={1.5} className="text-[#00e676]" />
+              <Coins01Icon size={40} strokeWidth={1.5} className="text-[#00c950]" />
             </div>
             <h3 className="text-sm font-bold text-gray-900 mb-3 tracking-tight">
               Financial Savings
@@ -83,7 +83,7 @@ export default function TrustBanner() {
           {/* Right Column: Well Experienced */}
           <div className="lg:col-span-3 flex  flex-col">
             <div className="mb-5">
-              <ThumbsUpIcon size={40} strokeWidth={1.5} className="text-[#00e676]" />
+              <ThumbsUpIcon size={40} strokeWidth={1.5} className="text-[#00c950]" />
             </div>
             <h3 className="text-sm font-bold text-gray-900 mb-3 tracking-tight">
               Well Experienced

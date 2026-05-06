@@ -79,7 +79,7 @@ export default function Testimonials() {
         
         {/* --- SECTION HEADER --- */}
         <div className="flex flex-col items-center text-center mb-16 lg:mb-20">
-          <span className="bg-[#5eb547] text-white text-[11px] font-bold px-3 py-1.5 rounded uppercase tracking-[0.15em] mb-6 shadow-sm">
+          <span className="bg-[#5eb547] text-white text-[11px] font-bold px-3 py-1.5  uppercase tracking-[0.15em] mb-6 shadow-sm">
             Client Testimonial
           </span>
           <h2 className="text-4xl lg:text-[52px] font-bold text-white leading-[1.1] tracking-tight mb-5">
@@ -96,7 +96,7 @@ export default function Testimonials() {
           {/* Left Arrow (Hidden on mobile, overlays slightly on desktop) */}
           <button 
             onClick={() => scroll('left')}
-            className="hidden lg:flex absolute -left-4 xl:-left-12 z-20 w-14 h-14 border border-white/20 rounded-sm items-center justify-center text-white hover:bg-[#5eb547] hover:border-[#5eb547] transition-all duration-300 backdrop-blur-sm cursor-pointer"
+            className="hidden lg:flex absolute -left-4 xl:-left-12 z-20 w-14 h-14 border border-white/20  items-center justify-center text-white hover:bg-[#5eb547] hover:border-[#5eb547] transition-all duration-300 backdrop-blur-sm cursor-pointer"
             aria-label="Previous testimonial"
           >
             <ArrowLeft01Icon size={24} />
@@ -110,7 +110,7 @@ export default function Testimonials() {
             {testimonials.map((testimonial, index) => (
               <div 
                 key={index} 
-                className="shrink-0 snap-center w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-21.33px)] bg-[#091f36]/40 rounded-2xl p-8 lg:p-10 flex flex-col border border-white/5   transition-transform duration-300"
+                className="shrink-0 snap-center w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-21.33px)] bg-[#091f36]/40  p-8 lg:p-10 flex flex-col border border-white/5   transition-transform duration-300"
               >
                 
                 {/* Card Header (Avatar & Info) */}
@@ -160,7 +160,7 @@ export default function Testimonials() {
           {/* Right Arrow (Hidden on mobile, overlays slightly on desktop) */}
           <button 
             onClick={() => scroll('right')}
-            className="hidden lg:flex absolute -right-4 xl:-right-12 z-20 w-14 h-14 border border-white/20 rounded-sm items-center justify-center text-white hover:bg-[#5eb547] hover:border-[#5eb547] transition-all duration-300 backdrop-blur-sm cursor-pointer"
+            className="hidden lg:flex absolute -right-4 xl:-right-12 z-20 w-14 h-14 border border-white/20  items-center justify-center text-white hover:bg-[#5eb547] hover:border-[#5eb547] transition-all duration-300 backdrop-blur-sm cursor-pointer"
             aria-label="Next testimonial"
           >
             <ArrowRight01Icon size={24} />

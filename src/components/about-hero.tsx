@@ -1,29 +1,37 @@
 'use client';
 
 import { motion } from 'framer-motion';
-type aboutHeroProps = {
-    imageUrl:string
-    title:string
-}
-export default function Hero({imageUrl, title}:aboutHeroProps) {
+import Link from 'next/link';
+
+type AboutHeroProps = {
+  imageUrl: string;
+  title: string;
+};
+
+export default function Hero({ imageUrl, title }: AboutHeroProps) {
   return (
-    <section className="relative w-full h-[400px] md:h-[500px] lg:h-[550px] flex items-center font-sans overflow-hidden bg-[#fcfcfd]">
+    <section className="relative w-full h-[400px] md:h-[500px] lg:h-[550px] flex items-center font-sans overflow-hidden bg-[#051424]">
       
       {/* --- BACKGROUND IMAGE --- */}
-      {/* Using a premium team/solar installation image to match the narrative */}
       <div className="absolute inset-0 z-0">
         <img 
           src={imageUrl} 
-          alt="Solar Energy Engineering Team" 
+          alt={`${title} Hero Image`} 
           className="w-full h-full object-cover object-[center_30%]"
         />
       </div>
 
-      {/* --- LEFT SIDE GRADIENT & BLUR OVERLAY --- */}
-      {/* This creates the perfect, readable white space on the left that smoothly fades into the image */}
+      {/* --- DARK GRADIENT OVERLAY (CONTRAST FIX) --- */}
+      {/* 
+        Heaviest on the left (black/80) where the text lives.
+        Fades out to the right (to-transparent) so the image remains visible.
+      */}
+      <div className="absolute inset-0 z-10 pointer-events-none">
+        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-black/20 md:to-transparent" />
+      </div>
 
       {/* --- CONTENT LAYER --- */}
-      <div className="relative z-20 max-w-7xl mx-auto px-4 lg:px-8 w-full">
+      <div className="relative z-20 max-w-[1400px] mx-auto px-4 lg:px-8 w-full">
         <motion.div 
           initial={{ opacity: 0, x: -30 }}
           animate={{ opacity: 1, x: 0 }}
@@ -31,21 +39,23 @@ export default function Hero({imageUrl, title}:aboutHeroProps) {
           className="max-w-xl pt-12"
         >
           
-          {/* Page Title */}
-          <h1 className="text-5xl md:text-6xl lg:text-[72px] font-extrabold text-[#061d38] tracking-tight mb-6 leading-none">
+          {/* Page Title (Inverted to Pure White) */}
+          <h1 className="text-5xl md:text-6xl lg:text-[72px] font-extrabold text-white tracking-tight mb-6 leading-none drop-shadow-lg">
             {title}
           </h1>
 
           {/* Breadcrumbs */}
-          <div className="flex items-center gap-4 text-[14px] font-bold uppercase tracking-[0.15em]">
-            <a href="/" className="text-gray-500 hover:text-[#061d38] transition-colors">
+          <div className="flex items-center gap-3 text-[13px] md:text-[14px] font-bold uppercase tracking-[0.15em]">
+            {/* Soft gray that brightens on hover */}
+            <Link href="/" className="text-gray-300 hover:text-white transition-colors duration-300 drop-shadow-sm">
               Home 
-            </a>
+            </Link>
             
             {/* Minimalist Chevron */}
-            <span className="text-gray-300 font-light mt-[-2px]">&gt;</span>
+            <span className="text-white/40 font-light mt-[-2px]">&gt;</span>
             
-            <span className="text-[#5eb547]">
+            {/* Brand Green - Pops beautifully against dark backgrounds */}
+            <span className="text-[#5eb547] drop-shadow-sm">
               {title}
             </span>
           </div>

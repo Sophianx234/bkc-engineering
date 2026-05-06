@@ -15,29 +15,29 @@ export default function IndustriesSection() {
   const [activeId, setActiveId] = useState<number>(0);
 
   const industries = [
-    {
-      id: 0,
-      title: "Residential",
-      description: "Empowering homeowners with independent, clean energy solutions that dramatically reduce utility bills and increase property value.",
-      tags: ["Single Family", "Multi-Tenant", "Housing Estates"],
-      icon: Home01Icon,
-      image: "https://images.unsplash.com/photo-1584226525247-414bf9ea73d0?q=80&w=1200&auto=format&fit=crop",
-    },
-    {
-      id: 1,
-      title: "Commercial",
-      description: "Scalable solar arrays designed to offset high operational costs and meet corporate sustainability goals for modern businesses.",
-      tags: ["Office Buildings", "Retail Centers", "Hotels"],
-      icon: Building04Icon,
-      image: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?q=80&w=1200&auto=format&fit=crop",
-    },
-    {
+      {
+          id: 0,
+          title: "Residential",
+          description: "Empowering homeowners with independent, clean energy solutions that dramatically reduce utility bills and increase property value.",
+          tags: ["Single Family", "Multi-Tenant", "Housing Estates"],
+          icon: Home01Icon,
+          image: "https://images.unsplash.com/photo-1655300256335-beef51a914fe?q=80&w=1331&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?q=80&w=1200&auto=format&fit=crop",
+        },
+        {
+            id: 1,
+            title: "Commercial",
+            description: "Scalable solar arrays designed to offset high operational costs and meet corporate sustainability goals for modern businesses.",
+            tags: ["Office Buildings", "Retail Centers", "Hotels"],
+            icon: Building04Icon,
+            image: "https://images.unsplash.com/photo-1497440001374-f26997328c1b?q=80&w=1200&auto=format&fit=crop",
+        },
+        {
       id: 2,
       title: "Industrial",
       description: "Heavy-duty power generation tailored for energy-intensive manufacturing, warehousing, and logistics facilities.",
       tags: ["Manufacturing", "Warehouses", "Logistics"],
       icon: Settings01Icon,
-      image: "https://images.unsplash.com/photo-1581093458791-9f3c3900df4b?q=80&w=1200&auto=format&fit=crop",
+      image: "https://images.unsplash.com/photo-1627052428109-576e839d100a?q=80&w=735&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     },
     {
       id: 3,
@@ -45,7 +45,7 @@ export default function IndustriesSection() {
       description: "Agrivoltaics and off-grid solar solutions to power irrigation, greenhouses, and large-scale farming operations sustainably.",
       tags: ["Farms", "Greenhouses", "Irrigation"],
       icon: Leaf01Icon,
-      image: "https://images.unsplash.com/photo-1592833159057-6dd015b60286?q=80&w=1200&auto=format&fit=crop",
+      image: "https://images.unsplash.com/photo-1535379453347-1ffd615e2e08?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     },
     {
       id: 4,
@@ -53,7 +53,7 @@ export default function IndustriesSection() {
       description: "Reliable, long-term energy infrastructure for schools, government buildings, and community centers.",
       tags: ["Schools", "Government", "Community"],
       icon: BankIcon,
-      image: "https://images.unsplash.com/photo-1497440001374-f26997328c1b?q=80&w=1200&auto=format&fit=crop",
+      image: "https://images.unsplash.com/photo-1513171920216-2640b288471b?q=80&w=688&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?q=80&w=1200&auto=format&fit=crop",
     }
   ];
 
@@ -63,7 +63,7 @@ export default function IndustriesSection() {
         
         {/* --- HEADER --- */}
         <div className="flex flex-col items-center text-center mb-16">
-          <span className="bg-[#5eb547] text-white text-[11px] font-bold px-3 py-1.5 rounded uppercase tracking-[0.15em] mb-6 shadow-sm">
+          <span className="bg-[#5eb547] text-white text-[11px] font-bold px-3 py-1.5  uppercase tracking-[0.15em] mb-6 shadow-sm">
             Sector Expertise
           </span>
           <h2 className="text-4xl lg:text-[52px] font-bold text-[#061d38] leading-[1.1] tracking-tight mb-5">
@@ -90,7 +90,7 @@ export default function IndustriesSection() {
                   flex: isActive ? 5 : 1,
                 }}
                 transition={{ duration: 0.5, ease: [0.25, 1, 0.5, 1] }}
-                className={`relative overflow-hidden rounded-3xl cursor-pointer group shadow-lg ${
+                className={`relative overflow-hidden  cursor-pointer group shadow-lg ${
                   isActive ? 'basis-auto' : 'basis-[10%] lg:basis-[8%]'
                 }`}
               >
@@ -156,7 +156,7 @@ export default function IndustriesSection() {
                           {industry.tags.map((tag, idx) => (
                             <span 
                               key={idx} 
-                              className="px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-[13px] font-medium tracking-wide"
+                              className="px-4 py-1.5  bg-white/10 backdrop-blur-md border border-white/20 text-white text-[13px] font-medium tracking-wide"
                             >
                               {tag}
                             </span>

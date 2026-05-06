@@ -56,12 +56,12 @@ export default function AboutSection() {
             {/* Call to Actions */}
             <div className="flex flex-wrap items-center gap-6">
               {/* Primary Button */}
-              <button className="bg-[#00e676] rounded-full text-white px-8 py-4  font-bold text-xs transition-all duration-300 hover:shadow-lg">
+              <button className="bg-[#00c950] rounded-none text-white px-8 py-4  font-bold text-xs transition-all duration-300 hover:shadow-lg">
                 About Us
               </button>
               
               {/* Phone Contact Pill */}
-              <div className="flex items-center gap-4 border-2 border-gray-900 rounded-full p-1.5 pr-8 hover:bg-gray-50 transition-colors cursor-pointer group">
+              <div className="flex items-center gap-4 border-2 border-gray-900 rounded-none p-1.5 pr-8 hover:bg-gray-50 transition-colors cursor-pointer group">
                 <div className="p-2 bg-gray-900 rounded-full flex items-center justify-center text-white group-hover:scale-105 transition-transform">
                   <HeadphonesIcon size={16}  strokeWidth={2} />
                 </div>
@@ -82,7 +82,7 @@ export default function AboutSection() {
           <div className="relative mt-10 lg:mt-0 w-full flex justify-end">
             
             {/* Main Background Image */}
-            <div className="w-full lg:w-[90%] h-[500px] lg:h-[550px] rounded-[32px] overflow-hidden relative shadow-2xl">
+            <div className="w-full lg:w-[90%] h-[500px] lg:h-[550px] rounded-none overflow-hidden relative shadow-2xl">
               <img 
                 src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?q=80&w=2072&auto=format&fit=crop" 
                 alt="Solar Panel Engineer" 
@@ -92,7 +92,7 @@ export default function AboutSection() {
 
             {/* Overlapping Foreground Image (Standalone Panel) */}
             {/* Hidden on small mobile to prevent layout breaking, visible on sm and up */}
-            <div className="hidden sm:block absolute bottom-[-40px] left-[-20px] lg:left-[-60px] w-64 lg:w-80 rounded-2xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.3)] border-[8px] border-[#84e184] z-10 bg-white">
+            <div className="hidden sm:block absolute bottom-[-40px] left-[-20px] lg:left-[-60px] w-64 lg:w-80 rounded-none overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.3)] border-[8px] border-[#84e184] z-10 bg-white">
               <img 
                 src="https://images.unsplash.com/photo-1521618755572-156ae0cdd74d?q=80&w=2076&auto=format&fit=crop" 
                 alt="Standalone Solar Panel" 

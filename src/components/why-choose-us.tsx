@@ -52,10 +52,19 @@ export default function WhyChooseUs() {
   return (
     <section className="relative w-full bg-white font-sans pt-12 lg:pt-24 pb-0">
       
+      
       {/* --- NAVY BACKGROUND BLOCK --- */}
       {/* The border-t creates the green line across the top, and mt-32 pushes it down so the image can overlap */}
-      <div className="w-full bg-[#061d38] border-t-[6px] border-[#5eb547] mt-32 lg:mt-48 pb-20 pt-16 lg:pt-24 relative">
-        
+      <div className="w-full relative border-t-[6px] border-[#5eb547] mt-32 lg:mt-48 pb-20 pt-16 lg:pt-24 relative">
+        {/* --- BACKGROUND LAYER --- */}
+      <div className="absolute inset-0 w-full  bg-[#031529] overflow-hidden">
+        <img 
+          src="https://images.unsplash.com/photo-1638068109816-651dc602fe4c?w=2000&auto=format&fit=crop&q=80" 
+          alt="Wind Turbines" 
+          className="w-full h-full object-cover opacity-20 mix-blend-screen"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#031529] via-[#051c35]/95 to-[#0b3152]/10 mix-blend-multiply" />
+      </div>
         <div className="max-w-7xl mx-auto px-4 lg:px-8 relative z-10">
           
           {/* --- TOP ROW: Text & Overlapping Image --- */}
@@ -65,12 +74,8 @@ export default function WhyChooseUs() {
             <div className="w-full lg:w-1/2 flex flex-col justify-center">
               
               <div className="flex items-center gap-3 mb-4">
-                {/* Decorative Square & Line */}
-                <div className="flex items-center">
-                  <div className="w-8 h-[1px] bg-[#5eb547]" />
-                  <div className="w-2.5 h-2.5 bg-[#5eb547] rotate-45 -ml-1.5" />
-                </div>
-                <span className="text-[#5eb547] text-[13px] font-bold tracking-[0.15em] uppercase">
+                
+                <span className="bg-[#5eb547] px-4 py-1 text-white text-[13px] font-bold tracking-[0.15em] uppercase">
                   Why Choose Us
                 </span>
               </div>

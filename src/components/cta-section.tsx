@@ -50,12 +50,12 @@ export default function CtaSection() {
           <div className="flex flex-wrap items-center gap-6">
             
             {/* Primary Green Button */}
-            <button className="bg-[#5eb547] hover:bg-[#4d9c3a] text-white px-8 py-4 rounded-full font-bold text-[16px] transition-all duration-300 hover:shadow-[0_8px_20px_rgba(94,181,71,0.35)] hover:-translate-y-1">
+            <button className="bg-[#5eb547] hover:bg-[#4d9c3a] text-white px-8 py-4  font-bold text-[16px] transition-all duration-300  ">
               Contact Us Today
             </button>
             
             {/* White Contact Pill */}
-            <div className="flex items-center gap-4 bg-white rounded-full p-1.5 pr-8 hover:bg-gray-100 transition-colors cursor-pointer group">
+            <div className="flex items-center gap-4 bg-white  p-1.5 pr-8 hover:bg-gray-100 transition-colors cursor-pointer group">
               <div className="w-12 h-12 bg-black rounded-full flex items-center justify-center text-white shrink-0 group-hover:scale-105 transition-transform duration-300">
                 <HeadphonesIcon size={24} variant="solid" />
               </div>

@@ -69,7 +69,7 @@ export default function Services() {
       description: "Connect your solar infrastructure directly to your electric vehicle chargers for 100% clean transportation.",
       iconColor: "bg-[#5eb547]",
       icon: Car01Icon,
-      image: "https://images.unsplash.com/photo-1663675005994-0130f14faee6?q=80&w=1170&auto=format&fit=crop"
+      image: "https://images.unsplash.com/photo-1593941707874-ef25b8b4a92b?q=80&w=2072&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?q=80&w=1170&auto=format&fit=crop"
     },
     {
       title: "Energy Efficiency Audits",
@@ -123,7 +123,7 @@ export default function Services() {
         
         {/* Header Row */}
         <div className="flex flex-col items-center text-center mb-16">
-          <span className="bg-[#5eb547] text-white text-[11px] font-bold px-3 py-1.5 rounded uppercase tracking-[0.15em] mb-6 shadow-sm">
+          <span className="bg-[#5eb547] text-white text-[11px] font-bold px-3 py-1.5  uppercase tracking-[0.15em] mb-6 shadow-sm">
             Our Services
           </span>
           <h2 className="text-4xl lg:text-[46px] font-bold text-white leading-[1.1] tracking-tight mb-5 drop-shadow-md">
@@ -139,7 +139,7 @@ export default function Services() {
           {currentServices.map((service, index) => (
             <div 
               key={index} 
-              className="bg-white rounded-[24px] shadow-[0_10px_40px_rgba(0,0,0,0.06)] flex flex-col overflow-hidden group hover:-translate-y-2 transition-transform duration-300"
+              className="bg-white  shadow-[0_10px_40px_rgba(0,0,0,0.06)] flex flex-col overflow-hidden group hover:-translate-y-2 transition-transform duration-300"
             >
               
               {/* Card Top Text Area */}
@@ -161,7 +161,7 @@ export default function Services() {
 
               {/* Card Bottom Image Area */}
               <div className="relative h-[240px] w-full">
-                <div className={`absolute -top-10 right-8 w-20 h-20 rounded-[18px] shadow-lg flex items-center justify-center text-white z-10 transition-transform group-hover:scale-110 ${service.iconColor}`}>
+                <div className={`absolute -top-10 right-8 w-20 h-20  shadow-lg flex items-center justify-center text-white z-10 transition-transform group-hover:scale-110 ${service.iconColor}`}>
                   <service.icon size={36} strokeWidth={1.5} />
                 </div>
                 <img 
@@ -183,7 +183,7 @@ export default function Services() {
             <button 
               onClick={() => handlePageChange(currentPage - 1)}
               disabled={currentPage === 1}
-              className="w-12 h-12 rounded-full border border-gray-200 flex items-center justify-center text-gray-500 hover:bg-white hover:text-[#5eb547] hover:border-[#5eb547] hover:shadow-md disabled:opacity-50 disabled:pointer-events-none transition-all"
+              className="w-12 h-12  border border-gray-200 flex items-center justify-center text-gray-500 hover:bg-white hover:text-[#5eb547] hover:border-[#5eb547]  disabled:opacity-50 disabled:pointer-events-none transition-all"
               aria-label="Previous page"
             >
               <ArrowLeft01Icon size={20} />
@@ -200,7 +200,7 @@ export default function Services() {
                     onClick={() => handlePageChange(pageNumber)}
                     className={`w-12 h-12 rounded-full flex items-center justify-center text-[15px] font-bold transition-all duration-300 ${
                       isActive 
-                        ? 'bg-[#5eb547] text-white shadow-[0_8px_20px_rgba(94,181,71,0.3)]' 
+                        ? 'bg-[#5eb547] text-white ' 
                         : 'bg-transparent text-gray-500 hover:bg-white hover:text-[#061d38] border border-transparent hover:border-gray-200'
                     }`}
                   >
@@ -214,7 +214,7 @@ export default function Services() {
             <button 
               onClick={() => handlePageChange(currentPage + 1)}
               disabled={currentPage === totalPages}
-              className="w-12 h-12 rounded-full border border-gray-200 flex items-center justify-center text-gray-500 hover:bg-white hover:text-[#5eb547] hover:border-[#5eb547] hover:shadow-md disabled:opacity-50 disabled:pointer-events-none transition-all"
+              className="w-12 h-12  border border-gray-200 flex items-center justify-center text-gray-500 hover:bg-white hover:text-[#5eb547] hover:border-[#5eb547]  disabled:opacity-50 disabled:pointer-events-none transition-all"
               aria-label="Next page"
             >
               <ArrowRight01Icon size={20} />

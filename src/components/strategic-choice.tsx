@@ -34,7 +34,7 @@ export default function StrategicChoice() {
               initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={fadeUpVariant}
               className="w-full lg:w-1/2 flex flex-col items-start"
             >
-              <span className="text-[#5eb547] text-[12px] font-extrabold tracking-[0.2em] uppercase mb-4">
+              <span className="bg-[#5eb547] text-white py-1 px-4 text-[12px] font-extrabold tracking-[0.2em] uppercase mb-4">
                 Why Accra
               </span>
               
@@ -66,7 +66,7 @@ export default function StrategicChoice() {
                 <img 
                   src="https://images.unsplash.com/photo-1626251376234-8bc112f0bcd5?q=80&w=1188&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?q=80&w=1200&auto=format&fit=crop" 
                   alt="Solar Engineer Team" 
-                  className="w-full h-full object-cover rounded-sm "
+                  className="w-full h-full object-cover  "
                 />
               </div>
             </motion.div>

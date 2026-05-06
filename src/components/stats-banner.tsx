@@ -19,7 +19,7 @@ export default function StatsBanner() {
 
   return (
     <section className="w-full bg-white border-b border-gray-100 font-sans shadow-sm">
-      <div className="max-w-7xl mx-auto px-4 lg:px-8 py-12 lg:py-16">
+      <div className="max-w-7xl mx-auto px-4 lg:px-8 py-12  lg:pt-6 lg:pb-5">
         
         {/* Grid Container with responsive dividers */}
         <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-gray-200">

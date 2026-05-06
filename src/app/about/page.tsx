@@ -1,9 +1,11 @@
 import Hero from '@/components/about-hero'
 import CompanySkills from '@/components/company-skills'
 import CoreValues from '@/components/core-values'
+import PartnersSection from '@/components/partnership-section'
 import StatsBanner from '@/components/stats-banner'
 import StrategicChoice from '@/components/strategic-choice'
 import TeamSection from '@/components/team'
+import Teams from '@/components/teams'
 import WhyChooseUs from '@/components/why-choose-us'
 
 export default function page() {
@@ -14,7 +16,8 @@ export default function page() {
         <StrategicChoice/>
         <WhyChooseUs/>
         <CoreValues/>
-        <TeamSection/>
+        <Teams/>
+        <PartnersSection/>
         <CompanySkills/>
     </div>
   )

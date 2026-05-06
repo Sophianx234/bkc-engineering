@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { PlayIcon } from 'hugeicons-react';
+import { motion } from 'framer-motion';
 
 const BACKGROUND_IMAGES = [
   'https://images.unsplash.com/photo-1509391366360-2e959784a276?q=80&w=2072&auto=format&fit=crop', // Solar sunset
@@ -24,7 +25,7 @@ export default function Hero() {
   }, []);
 
   return (
-    <section className="relative w-full h-[600px] lg:h-[750px] overflow-hidden flex items-center justify-center font-sans">
+    <section className="relative w-full h-[600px] lg:h-[calc(100vh-75px)] overflow-hidden flex items-center justify-center font-sans">
       
       {/* --- BACKGROUND IMAGES --- */}
       {BACKGROUND_IMAGES.map((src, index) => (
@@ -63,22 +64,62 @@ export default function Hero() {
         <div className="flex flex-col sm:flex-row items-center gap-6 sm:gap-8">
           
           {/* Primary Button */}
-          <button className="bg-[#00e676] hover:bg-[#00c565] text-white px-8 py-4 rounded-full font-bold text-lg transition-all duration-300 hover:scale-105 shadow-[0_4px_14px_0_rgba(0,230,118,0.39)]">
+          <button className="bg-[#00c950] hover:bg-[#00c565] text-white px-8 py-4 rounded-none font-bold text-lg transition-all duration-300  ">
             Our Services
           </button>
 
-          {/* Video / Intro Button */}
-          <button className="flex items-center gap-4 text-white group cursor-pointer transition-all duration-300 hover:scale-105">
-            {/* Play Icon Circle Container */}
-            <div className="relative flex items-center justify-center w-14 h-14 rounded-full border border-white/60 group-hover:border-white transition-colors">
-               {/* Faint outer ring simulation */}
-               <div className="absolute inset-[-6px] rounded-full border border-white/20 group-hover:border-white/40 transition-colors" />
-               <PlayIcon size={24} variant="solid" className="ml-1" />
-            </div>
-            <span className="font-semibold text-lg drop-shadow-md">
-              Company Intro
-            </span>
-          </button>
+
+{/* Video / Intro Button */}
+<button className="flex items-center gap-4 text-white group cursor-pointer">
+  
+  <div className="relative flex items-center justify-center w-14 h-14 shrink-0">
+    
+    {/* First Ripple */}
+    <motion.div 
+      animate={{ 
+        scale: [1, 1.8],
+  opacity: [0, 0.4, 0]
+      }}
+      transition={{ 
+        duration: 2,
+        ease: "easeOut",
+        repeat: Infinity,
+        repeatType: "loop",
+        repeatDelay: 3
+      }}
+      className="absolute inset-0 rounded-full bg-white/30"
+      style={{ willChange: "transform, opacity" }}
+    />
+
+    {/* Second Ripple (staggered) */}
+    <motion.div 
+      animate={{ 
+        scale: [1, 1.8],
+  opacity: [0, 0.4, 0]
+      }}
+      transition={{ 
+        duration: 2,
+        ease: "easeOut",
+        repeat: Infinity,
+        repeatDelay: 3,
+        delay: 0.4
+      }}
+      className="absolute inset-0 rounded-full bg-white/40"
+      style={{ willChange: "transform, opacity" }}
+    />
+
+    {/* Core Button */}
+    <div className="relative z-10 flex items-center justify-center w-full h-full rounded-full border-2 border-white bg-white/10 backdrop-blur-sm  group-hover:border-white transition-all duration-300">
+      <PlayIcon size={22} variant="solid" className="ml-0.5" />
+    </div>
+    
+  </div>
+
+  <span className="font-medium text-base group-hover:translate-x-1 transition-transform duration-300">
+    Company Intro
+  </span>
+  
+</button>
 
         </div>
       </div>

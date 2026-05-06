@@ -2,6 +2,8 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { HugeiconsIcon } from '@hugeicons/react';
+import { ArrowLeft01Icon, ArrowRight01Icon } from '@hugeicons/core-free-icons';
 
 export default function RecentProducts() {
   const products = [
@@ -208,7 +210,7 @@ export default function RecentProducts() {
               disabled={currentPage === 1}
               className="flex items-center justify-center h-12 px-5 border border-white/20 text-white font-bold text-[14px] uppercase tracking-wider transition-all duration-300 hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed"
             >
-              Prev
+              <HugeiconsIcon icon={ArrowLeft01Icon}/>
             </button>
 
             {/* Page Numbers */}
@@ -217,7 +219,7 @@ export default function RecentProducts() {
                 <button
                   key={index + 1}
                   onClick={() => handlePageClick(index + 1)}
-                  className={`flex items-center justify-center h-12 w-12 border font-bold text-[15px] transition-all duration-300 
+                  className={`flex items-center justify-center rounded-full h-12 w-12 border font-bold text-[15px] transition-all duration-300 
                     ${currentPage === index + 1 
                       ? 'border-[#5eb547] bg-[#5eb547] text-white' 
                       : 'border-white/20 text-gray-400 hover:bg-white/10 hover:text-white'
@@ -234,7 +236,7 @@ export default function RecentProducts() {
               disabled={currentPage === totalPages}
               className="flex items-center justify-center h-12 px-5 border border-white/20 text-white font-bold text-[14px] uppercase tracking-wider transition-all duration-300 hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed"
             >
-              Next
+              <HugeiconsIcon icon={ArrowRight01Icon}/>
             </button>
 
           </div>

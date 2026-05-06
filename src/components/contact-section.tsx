@@ -101,15 +101,13 @@ export default function ContactSection() {
             
             {/* Tagline */}
             <div className="flex items-center gap-3 mb-5">
-              <div className="w-8 h-[2px] bg-[#04c453]" />
-              <div className="w-2 h-2 bg-[#04c453] -ml-1 rounded-sm" />
-              <span className="text-[#04c453] text-[12px] font-extrabold tracking-[0.2em] uppercase">
+              <span className="bg-[#04c453] py-1 px-4 text-white text-[12px] font-extrabold tracking-[0.2em] uppercase">
                 Send Us Email
               </span>
             </div>
 
             {/* Heading */}
-            <h2 className="text-4xl md:text-[46px] lg:text-[50px] font-extrabold text-[#061d38] leading-[1.1] tracking-tight mb-10">
+            <h2 className="text-4xl md:text-3xl font-extrabold text-[#061d38] leading-[1.1] tracking-tight mb-10">
               Let's discuss a project
             </h2>
 
@@ -123,7 +121,7 @@ export default function ContactSection() {
                   id="name"
                   type="text" 
                   placeholder="John Doe"
-                  className="w-full bg-white/80 hover:bg-white focus:bg-white border border-gray-200 rounded-xl px-5 py-4 text-[15px] font-medium text-[#061d38] placeholder-gray-400 focus:outline-none focus:border-[#04c453] focus:ring-4 focus:ring-[#04c453]/15 transition-all shadow-sm"
+                  className="w-full bg-white/80 hover:bg-white focus:bg-white border border-gray-200 rounded-xl px-5 py-4 text-[15px] font-medium text-[#061d38] placeholder-gray-400 focus:outline-none focus:border-[#04c453] focus:ring-4 focus:ring-[#04c453]/15 transition-all "
                 />
               </div>
 
@@ -134,7 +132,7 @@ export default function ContactSection() {
                   id="email"
                   type="email" 
                   placeholder="name@company.com"
-                  className="w-full bg-white/80 hover:bg-white focus:bg-white border border-gray-200 rounded-xl px-5 py-4 text-[15px] font-medium text-[#061d38] placeholder-gray-400 focus:outline-none focus:border-[#04c453] focus:ring-4 focus:ring-[#04c453]/15 transition-all shadow-sm"
+                  className="w-full bg-white/80 hover:bg-white focus:bg-white border border-gray-200 rounded-xl px-5 py-4 text-[15px] font-medium text-[#061d38] placeholder-gray-400 focus:outline-none focus:border-[#04c453] focus:ring-4 focus:ring-[#04c453]/15 transition-all "
                 />
               </div>
 
@@ -145,7 +143,7 @@ export default function ContactSection() {
                   id="phone"
                   type="tel" 
                   placeholder="+1 (555) 000-0000"
-                  className="w-full bg-white/80 hover:bg-white focus:bg-white border border-gray-200 rounded-xl px-5 py-4 text-[15px] font-medium text-[#061d38] placeholder-gray-400 focus:outline-none focus:border-[#04c453] focus:ring-4 focus:ring-[#04c453]/15 transition-all shadow-sm"
+                  className="w-full bg-white/80 hover:bg-white focus:bg-white border border-gray-200 rounded-xl px-5 py-4 text-[15px] font-medium text-[#061d38] placeholder-gray-400 focus:outline-none focus:border-[#04c453] focus:ring-4 focus:ring-[#04c453]/15 transition-all "
                 />
               </div>
 
@@ -155,7 +153,7 @@ export default function ContactSection() {
                 <div className="relative">
                   <select 
                     id="service"
-                    className="w-full bg-white/80 hover:bg-white focus:bg-white border border-gray-200 rounded-xl px-5 py-4 text-[15px] font-medium text-gray-600 appearance-none focus:outline-none focus:border-[#04c453] focus:ring-4 focus:ring-[#04c453]/15 transition-all shadow-sm cursor-pointer"
+                    className="w-full bg-white/80 hover:bg-white focus:bg-white border border-gray-200 rounded-xl px-5 py-4 text-[15px] font-medium text-gray-600 appearance-none focus:outline-none focus:border-[#04c453] focus:ring-4 focus:ring-[#04c453]/15 transition-all  cursor-pointer"
                     defaultValue=""
                   >
                     <option value="" disabled>Choose Service</option>
@@ -178,7 +176,7 @@ export default function ContactSection() {
                   id="message"
                   placeholder="How can we help you?"
                   rows={4}
-                  className="w-full bg-white/80 hover:bg-white focus:bg-white border border-gray-200 rounded-xl px-5 py-4 text-[15px] font-medium text-[#061d38] placeholder-gray-400 focus:outline-none focus:border-[#04c453] focus:ring-4 focus:ring-[#04c453]/15 transition-all shadow-sm resize-y min-h-[120px]"
+                  className="w-full bg-white/80 hover:bg-white focus:bg-white border border-gray-200 rounded-xl px-5 py-4 text-[15px] font-medium text-[#061d38] placeholder-gray-400 focus:outline-none focus:border-[#04c453] focus:ring-4 focus:ring-[#04c453]/15 transition-all  resize-y min-h-[120px]"
                 />
               </div>
 
@@ -186,7 +184,7 @@ export default function ContactSection() {
               <div className="col-span-1 sm:col-span-2 mt-2">
                 <button 
                   type="submit"
-                  className="w-full sm:w-auto bg-[#04c453] hover:bg-[#03a345] text-white font-bold text-[16px] tracking-wide py-4 px-12 rounded-full transition-all duration-300 shadow-[0_10px_20px_rgba(4,196,83,0.25)] hover:shadow-[0_15px_30px_rgba(4,196,83,0.35)] hover:-translate-y-1"
+                  className="w-full sm:w-auto bg-[#04c453] hover:bg-[#03a345] text-white font-bold text-[16px] tracking-wide py-4 px-12  transition-all duration-300   "
                 >
                   Send Us Mail
                 </button>

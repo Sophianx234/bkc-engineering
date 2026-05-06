@@ -12,7 +12,7 @@ export default function LocationMap() {
       <iframe
         title="SunErgy Location Map"
         src="https://maps.google.com/maps?q=17%20Mitchell%20Ave,%20Chatham%20Township,%20NJ%2007928&t=&z=13&ie=UTF8&iwloc=&output=embed"
-        className="absolute inset-0 w-full h-full border-0 filter grayscale-[100%] contrast-[1.1] opacity-90 transition-all duration-500 hover:grayscale-[50%]"
+        className="absolute inset-0 w-full h-full border-0 filter grayscale-[100%] contrast-[1.1] opacity-90 transition-all duration-500 "
         allowFullScreen
         loading="lazy"
         referrerPolicy="no-referrer-when-downgrade"

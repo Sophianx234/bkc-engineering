@@ -25,7 +25,7 @@ export default function Hero() {
   }, []);
 
   return (
-    <section className="relative w-full h-[600px] lg:h-[calc(100vh-75px)] overflow-hidden flex items-center justify-center font-sans">
+    <section className="relative w-full h-[600px] lg:h-[calc(100vh-75px)] pb-6 overflow-hidden flex items-center justify-center font-sans">
       
       {/* --- BACKGROUND IMAGES --- */}
       {BACKGROUND_IMAGES.map((src, index) => (

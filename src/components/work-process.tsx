@@ -55,30 +55,29 @@ export default function WorkProcess() {
         {/* --- STEPS TIMELINE --- */}
         <div className="relative mt-16 lg:-mt-10 mb-24">
           
-          
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-8">
             {steps.map((step, index) => (
               <div key={index} className={`relative flex flex-col items-start ${step.marginTop}`}>
                 
                 {/* Simulated Vector Art: Dot Grid & Faint Number */}
-                <div className="absolute -top-12 right-4 lg:-right-4 w-24 h-24 z-0 opacity-30" style={{ backgroundImage: 'radial-gradient(#5eb547 2.5px, transparent 2.5px)', backgroundSize: '10px 10px' }} />
-                <span className="absolute -top-16 right-8 lg:-right-8 text-[180px] font-extrabold text-[#5eb547]/40 leading-none select-none z-10">
+                <div className="absolute -top-12 right-4 lg:right-16 w-24 h-24 z-0 opacity-30" style={{ backgroundImage: 'radial-gradient(#5eb547 2.5px, transparent 2.5px)', backgroundSize: '10px 10px' }} />
+                <span className="absolute -top-16 right-8 lg:right-14 text-[140px] font-extrabold text-[#5eb547]/40 leading-none select-none z-10">
                   {step.num}
                 </span>
 
                 {/* Step Content */}
-                <div className="relative z-10 flex flex-col">
+                <div className="relative z-10 px-8 flex flex-col">
                   {/* Green Circle Badge */}
                   <div className="w-14 h-14 bg-[#5eb547] rounded-full flex items-center justify-center text-white text-2xl font-bold mb-6 shadow-lg shadow-[#5eb547]/30">
                     {step.num}
                   </div>
                   
-                  <h3 className="text-[22px] font-bold text-[#061d38] mb-4 tracking-tight">
+                  <h3 className="text-xl font-bold text-[#061d38] mb-4 tracking-tight">
                     {step.title}
                   </h3>
                   
-                  <p className="text-gray-500 text-[15px] leading-relaxed pr-4">
+                  <p className="text-gray-500 text-sm leading-relaxed pr-4">
                     {step.description}
                   </p>
                 </div>
@@ -92,44 +91,49 @@ export default function WorkProcess() {
     <img src='/environment.gif' className=' absolute z-50 -top-52 size-52 opacity-60 right-8'/>
 </div>
         {/* --- BOTTOM BANNER --- */}
-        <div className="relative bg-[#5eb547] rounded-[32px] p-2 shadow-2xl">
-          {/* Inner dashed border */}
-          <div className="relative border-[1.5px] border-dashed border-white/40 rounded-[24px] px-8 py-12 lg:p-14 flex flex-col lg:flex-row items-center justify-between overflow-hidden group">
-            
-            {/* Banner Text */}
-            <h3 className="text-3xl lg:text-[40px] font-bold text-white leading-[1.1] tracking-tight relative z-20 max-w-sm text-center lg:text-left mb-8 lg:mb-0">
-              Solarva believes in sustainable energy practices
-            </h3>
+<div className="relative bg-[#5eb547] rounded-[32px] p-2 shadow-2xl">
+  {/* Inner dashed border */}
+  <div className="relative border-[1.5px] border-dashed border-white/40 rounded-[24px] px-8 py-12 lg:py-14 lg:px-16 flex flex-col lg:flex-row items-center justify-between overflow-hidden group">
+    
+    {/* Banner Text (Constrained width to prevent overlap) */}
+    <div className="relative z-20 w-full lg:w-[45%] shrink-0 text-center lg:text-left mb-8 lg:mb-0">
+      <h3 className="text-3xl lg:text-4xl font-bold text-white leading-[1.1] tracking-tight">
+        Solarva believes in sustainable energy practices
+      </h3>
+    </div>
 
-            {/* Overlapping Geometric Image */}
-            {/* Uses CSS skew to create the slanted parallelogram look from the mockup */}
-            <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[150%] z-10 hidden lg:block opacity-90 transition-transform duration-700 group-hover:scale-105">
-              <div className="w-full h-full transform -skew-x-[20deg] overflow-hidden bg-black/20 shadow-2xl border-l-8 border-r-8 border-[#5eb547]">
-                <img 
-                  src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?q=80&w=1000&auto=format&fit=crop" 
-                  alt="Sustainable Energy" 
-                  className="w-full h-full object-cover transform skew-x-[20deg] scale-125"
-                />
-              </div>
-            </div>
+    {/* Overlapping Geometric Image */}
+    {/* Shifted slightly right (left-[55%]) and changed to a 30-degree skew for a perfect, elegant slant */}
+    <div className="absolute left-1/2 lg:left-[55%] top-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] h-[150%] z-10 hidden lg:block opacity-95 transition-transform duration-700 group-hover:scale-105 pointer-events-none">
+      <div className="w-full h-full transform -skew-x-[30deg] overflow-hidden bg-black/20  ">
+        <img 
+          src="https://images.unsplash.com/photo-1521618755572-156ae0cdd74d?q=80&w=1176&auto=format&fit=crop" 
+          alt="Sustainable Energy" 
+          /* Un-skewed exactly 30deg and scaled to 1.35 to perfectly hide the empty corners */
+          className="w-full h-full object-cover transform skew-x-[30deg] scale-[1.35]"
+        />
+      </div>
+    </div>
 
-            {/* CTA Button */}
-            <button className="relative z-20 bg-[#061d38] hover:bg-[#0a284c] text-white rounded-full flex items-center gap-4 py-4 px-8 transition-all duration-300 hover:shadow-xl hover:-translate-y-1 group/btn">
-              <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center shrink-0">
-                <CustomerService01Icon size={20} className="text-white group-hover/btn:animate-pulse" />
-              </div>
-              <div className="flex flex-col text-left">
-                <span className="text-[17px] font-extrabold leading-none tracking-wide mb-1">
-                  888 345 67 99
-                </span>
-                <span className="text-[13px] font-medium text-gray-300 leading-none">
-                  Call Us Anytime
-                </span>
-              </div>
-            </button>
-
-          </div>
+    {/* CTA Button (Forced to the right to prevent overlap) */}
+    <div className="relative z-20 lg:w-[35%] flex justify-center lg:justify-end shrink-0">
+      <button className="bg-[#061d38] hover:bg-[#0a284c] text-white rounded-full flex items-center gap-4 py-4 px-8 transition-all duration-300 hover:shadow-xl hover:-translate-y-1 group/btn">
+        <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center shrink-0">
+          <CustomerService01Icon size={20} className="text-white group-hover/btn:animate-pulse" />
         </div>
+        <div className="flex flex-col text-left">
+          <span className="text-[17px] font-extrabold leading-none tracking-wide mb-1">
+            888 345 67 99
+          </span>
+          <span className="text-[13px] font-medium text-gray-300 leading-none">
+            Call Us Anytime
+          </span>
+        </div>
+      </button>
+    </div>
+
+  </div>
+</div>
 
       </div>
     </section>

@@ -61,10 +61,10 @@ export default function Hero() {
         </p>
 
         {/* Call to Actions */}
-        <div className="flex flex-col sm:flex-row items-center gap-6 sm:gap-8">
+        <div className="flex  sm:flex-row items-center gap-6 sm:gap-8">
           
           {/* Primary Button */}
-          <button className="bg-[#00c950] hover:bg-[#00c565] text-white px-8 py-4 rounded-none font-bold text-lg transition-all duration-300  ">
+          <button className="bg-[#00c950] hover:bg-[#00c565] text-white  px-6 sm:px-8 py-4 rounded-none font-bold  sm:text-lg transition-all duration-300  ">
             Our Services
           </button>
 
@@ -104,13 +104,13 @@ export default function Hero() {
         repeatDelay: 3,
         delay: 0.4
       }}
-      className="absolute inset-0 rounded-full bg-white/40"
+      className="absolute  inset-0 rounded-full bg-white/40"
       style={{ willChange: "transform, opacity" }}
     />
 
     {/* Core Button */}
-    <div className="relative z-10 flex items-center justify-center w-full h-full rounded-full border-2 border-white bg-white/10 backdrop-blur-sm  group-hover:border-white transition-all duration-300">
-      <PlayIcon size={22} variant="solid" className="ml-0.5" />
+    <div className="relative z-10 flex items-center  justify-center w-full h-full rounded-full border-2 border-white bg-white/10 backdrop-blur-sm  group-hover:border-white transition-all duration-300">
+      <PlayIcon size={22}  className="ml-0.5" />
     </div>
     
   </div>

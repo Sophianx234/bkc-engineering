@@ -71,7 +71,7 @@ export default function WhyChooseUs() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-12 items-center">
           
           {/* LEFT SIDE: Features Grid */}
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-12 pr-0 lg:pr-8">
+          <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-2 gap-x-8 gap-y-12 pr-0 lg:pr-8">
             {features.map((feature, index) => (
               <div key={index} className="flex flex-col items-start group">
                 {/* Icon Container with glowing shadow */}

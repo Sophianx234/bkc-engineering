@@ -97,8 +97,8 @@ export default function WorkProcess() {
     
     {/* Banner Text (Constrained width to prevent overlap) */}
     <div className="relative z-20 w-full lg:w-[45%] shrink-0 text-center lg:text-left mb-8 lg:mb-0">
-      <h3 className="text-3xl lg:text-3xl pr-32 font-bold text-white leading-[1.1] tracking-tight">
-        Solarva believes in sustainable energy practices
+      <h3 className="text-3xl text-  lg:text-3xl sm:pr-32 font-bold text-white leading-[1.1] tracking-tight">
+        BKC Engineering believes in sustainable energy practices
       </h3>
     </div>
 

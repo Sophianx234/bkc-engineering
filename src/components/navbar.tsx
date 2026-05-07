@@ -95,12 +95,12 @@ export default function Navbar() {
                  </svg>
               </div>
               <div className="flex flex-col">
-                <h1 className="text-4xl font-normal tracking-tight">
-                  <span className="text-[#33ccff]">Sun</span>
-                  <span className="text-[#ffe066]">Ergy</span>
+                <h1 className="text-2xl font-normal tracking-tight">
+                  <span className="text-[#33ccff]">BKC</span>
+                  <span className="text-[#ffe066] uppercase"> Engineering</span>
                 </h1>
-                <span className="text-[10px] font-bold tracking-[0.2em] text-gray-400 uppercase mt-1">
-                  Power of Energy
+                <span className="text-[8px] font-bold tracking-[0.2em] text-gray-400 uppercase mt-1">
+                  Powering a cleaner future
                 </span>
               </div>
             </Link>
@@ -182,9 +182,9 @@ export default function Navbar() {
                         </defs>
                       </svg>
                     </div>
-                    <span className="text-2xl font-normal tracking-tight">
-                      <span className="text-[#33ccff]">Sun</span>
-                      <span className="text-[#ffe066]">Ergy</span>
+                    <span className="text-xl font-normal tracking-tight">
+                      <span className="text-[#33ccff]">BKC</span>
+                      <span className="text-[#ffe066] uppercase"> Engineering</span>
                     </span>
                   </Link>
                 </motion.div>

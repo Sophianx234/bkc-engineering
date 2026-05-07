@@ -83,7 +83,7 @@ export default function Teams() {
     return () => { document.body.style.overflow = 'unset'; };
   }, [selectedMember]);
 
-  // Carousel Scroll Handlers
+  // Carousel Scroll Handlers (Desktop Only now)
   const scrollLeft = () => {
     if (carouselRef.current) {
       const scrollAmount = carouselRef.current.offsetWidth / 1.1;
@@ -109,7 +109,6 @@ export default function Teams() {
   };
 
   return (
-    // Reduced vertical padding (py-16 lg:py-20) so the section sits perfectly in the viewport
     <section className="relative w-full bg-[#031529] font-sans py-16 lg:py-20 overflow-hidden">
       
       {/* Absolute Background Image & Gradient */}
@@ -125,7 +124,6 @@ export default function Teams() {
       <div className="relative z-10 max-w-[1400px] mx-auto px-4 lg:px-8">
         
         {/* --- Header & Navigation Controls --- */}
-        {/* Tightened the bottom margin (mb-10 lg:mb-12) to keep elements grouped together visually */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-10 lg:mb-12">
           <div className="max-w-2xl">
             <div className="flex items-center gap-3 mb-4">
@@ -133,26 +131,32 @@ export default function Teams() {
                 The Architects
               </span>
             </div>
-            <h2 className="text-3xl md:text-3xl  font-extrabold text-white leading-[1.05] tracking-tight">
-              Meet the brains behind <br /> our company 
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-white leading-[1.05] tracking-tight">
+              Meet the brains behind <br className="hidden md:block" /> our company 
             </h2>
+            
+            {/* NEW: Mobile Only "Swipe to Explore" Visual Cue */}
+            <div className="flex lg:hidden items-center gap-2 mt-5 text-[#04c453] text-[13px] font-bold uppercase tracking-widest animate-pulse">
+              <span>Swipe to explore</span>
+              <ArrowRight01Icon size={16} strokeWidth={2.5} />
+            </div>
           </div>
           
-          {/* Custom Carousel Arrows */}
-          <div className="flex items-center">
+          {/* Custom Carousel Arrows - Hidden on mobile, Flex on Desktop */}
+          <div className="hidden lg:flex items-center">
             <button 
               onClick={scrollLeft} 
-              className="w-12 h-12 border-r-1 bg-white border flex items-center justify-center transition-all duration-300 backdrop-blur-sm"
+              className="w-12 h-12 border-r-1 bg-white border flex items-center justify-center transition-all duration-300 backdrop-blur-sm hover:bg-gray-50"
               aria-label="Previous Team Members"
             >
-              <ArrowLeft01Icon size={22} />
+              <ArrowLeft01Icon size={22} className="text-[#061d38]" />
             </button>
             <button 
               onClick={scrollRight} 
-              className="w-12 h-12 bg-white border border-white/20 flex items-center justify-center transition-all duration-300 backdrop-blur-sm"
+              className="w-12 h-12 bg-white border border-white/20 flex items-center justify-center transition-all duration-300 backdrop-blur-sm hover:bg-gray-50"
               aria-label="Next Team Members"
             >
-              <ArrowRight01Icon size={22} />
+              <ArrowRight01Icon size={22} className="text-[#061d38]" />
             </button>
           </div>
         </div>
@@ -164,23 +168,25 @@ export default function Teams() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
-          className="flex gap-x-6 overflow-x-auto snap-x snap-mandatory pb-4 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+          // Added gap-x-4 for mobile, gap-x-6 for desktop
+          className="flex gap-x-4 lg:gap-x-6 overflow-x-auto snap-x snap-mandatory pb-6 pt-2 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
         >
           {team.map((member) => (
             <motion.div 
               key={member.id}
               variants={itemVariants}
               onClick={() => setSelectedMember(member)}
-              className="group cursor-pointer flex flex-col snap-start shrink-0 w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]"
+              // Width calculation: 85vw on mobile (peeking), ~50% on tablet, ~33.33% on desktop
+              className="group cursor-pointer flex flex-col snap-center sm:snap-start shrink-0 w-[85vw] sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]"
             >
-              {/* Portrait Card - Fixed Height applied here (h-[300px] lg:h-[340px]) to prevent vertical stretching */}
-              <div className="relative size-96  overflow-hidden mb-5   bg-[#051424]">
+              {/* Portrait Card - Adjusted responsive height: h-[320px] on mobile, h-[360px] on sm, h-[400px] on lg */}
+              <div className="relative w-full h-[320px] sm:h-[360px] lg:h-[400px] overflow-hidden mb-5 bg-[#051424]">
                 <img 
                   src={member.image} 
                   alt={member.name} 
-                  className="w-full h-full  object-cover grayscale-[80%] opacity-80 transition-all duration-700 group-hover:grayscale-0  group-hover:opacity-100"
+                  className="w-full h-full object-cover grayscale-[80%] opacity-80 transition-all duration-700 group-hover:grayscale-0 group-hover:scale-105 group-hover:opacity-100"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#031529]/90 via-[#031529]/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#031529]/95 via-[#031529]/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                 
                 <div className="absolute bottom-6 right-6 w-12 h-12 bg-[#04c453] rounded-full flex items-center justify-center text-white translate-y-10 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 shadow-lg">
                   <ArrowUpRight01Icon size={24} />
@@ -220,61 +226,63 @@ export default function Teams() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
               transition={{ duration: 0.5, ease: [0.21, 0.47, 0.32, 0.98] }}
-              className="relative w-full max-w-[1050px] max-h-[90vh] bg-white shadow-[0_40px_100px_rgba(0,0,0,0.8)] border border-gray-100 overflow-hidden flex flex-col md:flex-row z-10 rounded-[24px] sm:rounded-[32px]"
+              className="relative w-full max-w-[1050px] max-h-[90vh] bg-white shadow-[0_40px_100px_rgba(0,0,0,0.8)] border border-gray-100 overflow-hidden flex flex-col md:flex-row z-10  "
             >
               
               <button 
                 onClick={() => setSelectedMember(null)}
-                className="absolute top-4 right-4 md:top-6 md:right-6 z-50 w-11 h-11 bg-white/80 hover:bg-[#04c453] backdrop-blur-md border border-gray-200 rounded-full flex items-center justify-center text-gray-500 hover:text-white transition-all duration-300 hover:scale-105 shadow-sm"
+                className="absolute top-4 right-4 md:top-6 md:right-6 z-50 w-10 h-10 md:w-11 md:h-11 bg-white/80 hover:bg-[#04c453] backdrop-blur-md border border-gray-200 rounded-full flex items-center justify-center text-gray-500 hover:text-white transition-all duration-300 hover:scale-105 shadow-sm"
                 aria-label="Close Profile"
               >
                 <Cancel01Icon size={20} />
               </button>
 
-              <div className="w-full md:w-[42%] h-[250px] md:h-auto relative shrink-0">
+              {/* Reduced image height on mobile (h-[200px]) so bio text is immediately readable without heavy scrolling */}
+              <div className="w-full md:w-[42%] h-[200px] md:h-auto relative shrink-0">
                 <img 
                   src={selectedMember.image} 
                   alt={selectedMember.name} 
                   className="absolute inset-0 w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-white via-white/20 to-transparent opacity-100" />
+                <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-black/50 to-black/50  opacity-100" />
               </div>
 
-              <div className="w-full md:w-[58%] p-6 sm:p-10 md:p-12 lg:p-16 flex flex-col justify-center overflow-y-auto 
+              {/* Adjusted mobile padding (p-5 -> sm:p-10) for maximum screen economy */}
+              <div className="w-full md:w-[58%] p-5 sm:p-10 md:p-12 lg:p-16 flex flex-col justify-center overflow-y-auto 
                               [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-gray-200 [&::-webkit-scrollbar-thumb]:rounded-full hover:[&::-webkit-scrollbar-thumb]:bg-gray-300">
                 
-                <span className="bg-[#04c453] text-white w-fit p-2 text-[11px] font-bold tracking-widest uppercase mb-4">
+                <span className="bg-[#04c453] text-white w-fit px-2 py-1 text-[10px] sm:text-[11px] font-bold tracking-widest uppercase mb-3 sm:mb-4">
                   {selectedMember.role}
                 </span>
                 
-                <h2 className="text-3xl md:text-4xl lg:text-[42px] font-extrabold text-[#061d38] tracking-tight leading-none mb-6">
+                <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[42px] font-extrabold text-[#061d38] tracking-tight leading-none mb-4 sm:mb-6">
                   {selectedMember.name}
                 </h2>
 
-                <p className="text-gray-600 text-[14px] md:text-[15px] leading-[1.85] font-medium mb-8
-                              first-letter:text-[64px] first-letter:font-black first-letter:text-[#04c453] 
-                              first-letter:mr-3 first-letter:mt-2 first-letter:float-left first-letter:leading-[0.75]">
+                <p className="text-gray-600 text-[14px] md:text-[15px] leading-[1.85] font-medium mb-6 sm:mb-8
+                              first-letter:text-[48px] sm:first-letter:text-[64px] first-letter:font-black first-letter:text-[#04c453] 
+                              first-letter:mr-2 sm:first-letter:mr-3 first-letter:mt-1 sm:first-letter:mt-2 first-letter:float-left first-letter:leading-[0.75]">
                   {selectedMember.bio}
                 </p>
 
-                <div className="relative pl-5 border-l-2 border-[#04c453] mb-8">
-                  <p className="text-[#061d38] text-[16px] md:text-[18px] italic font-serif leading-relaxed">
+                <div className="relative pl-0 sm:pl-5   mb-6 sm:mb-8">
+                  <p className="text-[#061d38] text-[15px] sm:text-[16px] md:text-[18px] italic font-serif leading-relaxed">
                     "{selectedMember.quote}"
                   </p>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-4 mt-auto border-t border-gray-100 pt-6">
-                  <span className="text-gray-400 text-[12px] font-bold uppercase tracking-[0.15em] mr-2">
+                <div className="flex flex-wrap items-center gap-3 sm:gap-4 mt-auto border-t border-gray-100 pt-5 sm:pt-6">
+                  <span className="text-gray-400 text-[11px] sm:text-[12px] font-bold uppercase tracking-[0.15em] mr-1 sm:mr-2">
                     Connect:
                   </span>
-                  <a href={selectedMember.socials.linkedin} className="w-10 h-10 rounded-full bg-gray-50 border border-gray-200 flex items-center justify-center text-gray-500 hover:text-white hover:bg-[#04c453] hover:border-[#04c453] hover:-translate-y-1 transition-all duration-300 shadow-sm" aria-label="LinkedIn">
-                    <Linkedin01Icon size={18} variant="solid" />
+                  <a href={selectedMember.socials.linkedin} className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gray-50 border border-gray-200 flex items-center justify-center text-gray-500 hover:text-white hover:bg-[#04c453] hover:border-[#04c453] hover:-translate-y-1 transition-all duration-300 " aria-label="LinkedIn">
+                    <Linkedin01Icon size={16} className="sm:w-[18px] sm:h-[18px]"  />
                   </a>
-                  <a href={selectedMember.socials.twitter} className="w-10 h-10 rounded-full bg-gray-50 border border-gray-200 flex items-center justify-center text-gray-500 hover:text-white hover:bg-[#04c453] hover:border-[#04c453] hover:-translate-y-1 transition-all duration-300 shadow-sm" aria-label="Twitter">
-                    <NewTwitterIcon size={18} variant="solid" />
+                  <a href={selectedMember.socials.twitter} className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gray-50 border border-gray-200 flex items-center justify-center text-gray-500 hover:text-white hover:bg-[#04c453] hover:border-[#04c453] hover:-translate-y-1 transition-all duration-300 " aria-label="Twitter">
+                    <NewTwitterIcon size={16} className="sm:w-[18px] sm:h-[18px]"  />
                   </a>
-                  <a href={selectedMember.socials.email} className="w-10 h-10 rounded-full bg-gray-50 border border-gray-200 flex items-center justify-center text-gray-500 hover:text-white hover:bg-[#04c453] hover:border-[#04c453] hover:-translate-y-1 transition-all duration-300 shadow-sm" aria-label="Email">
-                    <Mail01Icon size={18} variant="solid" />
+                  <a href={selectedMember.socials.email} className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gray-50 border border-gray-200 flex items-center justify-center text-gray-500 hover:text-white hover:bg-[#04c453] hover:border-[#04c453] hover:-translate-y-1 transition-all duration-300 " aria-label="Email">
+                    <Mail01Icon size={16} className="sm:w-[18px] sm:h-[18px]"  />
                   </a>
                 </div>
 
